@@ -12,6 +12,10 @@ import {
 import { PET_CARE } from '../data/petCare'
 import PanelCalendar from '../components/petcare/PanelCalendar.jsx'
 import CitasMap from '../components/petcare/CitasMap.jsx'
+import PanelPets from '../components/petcare/PanelPets.jsx'
+import PanelBoarding from '../components/petcare/PanelBoarding.jsx'
+import { BTN, CARD, Empty, FIELD, PageTitle } from '../components/petcare/panelUi.jsx'
+import { careError, loadCare } from '../lib/petCareCare.js'
 import './petcare.css'
 
 const PANEL_PATH = '/pet-care/panel/'
@@ -19,7 +23,7 @@ const ROUTES = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'mensajes', label: 'Mensajes', icon: Inbox },
   { id: 'agenda', label: 'Agenda', icon: CalendarDays },
-  { id: 'guarderia', label: 'Reservas de guardería', icon: Baby },
+  { id: 'guarderia', label: 'Guardería', icon: Baby },
   { id: 'mascotas', label: 'Mascotas', icon: PawPrint },
   { id: 'clientes', label: 'Clientes', icon: Users },
   { id: 'servicios', label: 'Servicios', icon: Stethoscope },
@@ -34,10 +38,6 @@ const GALLERY = [
   { src: '/images/salvus/gato-manta.webp', title: 'Gato en manta' },
   { src: '/images/salvus/veterinaria-domicilio.webp', title: 'Enfermería a domicilio' },
 ]
-const BTN = 'inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50'
-const CARD = 'rounded-[1.75rem] bg-white p-5 shadow-[0_18px_45px_-28px_rgb(86_48_168/0.55)] ring-1 ring-[#5630A8]/8 sm:p-6'
-const FIELD = 'w-full rounded-2xl border border-[#272235]/15 bg-white px-4 py-3 text-[15px] focus:border-[#5630A8] focus:outline-none focus:ring-4 focus:ring-[#5630A8]/15'
-
 /** Estado de la bandeja de mensajes (nuevo, leído, respondido, archivado). */
 const MSG_STATE = {
   pendiente: { label: 'Nuevo', cls: 'bg-[#6935C5] text-white' },
@@ -70,6 +70,17 @@ export default function PetCarePanel() {
   const [data, setData] = useState({ requests: [], slots: [] })
   const [toast, setToast] = useState('')
   const [busyId, setBusyId] = useState(null)
+  const [care, setCare] = useState({ pets: [], stays: [], capacity: 3, blocked: [] })
+  const [careIssue, setCareIssue] = useState('')
+
+  const reloadCare = useCallback(async () => {
+    try {
+      setCare(await loadCare())
+      setCareIssue('')
+    } catch (err) {
+      setCareIssue(careError(err))
+    }
+  }, [])
 
   const refresh = useCallback(async () => {
     try {
@@ -87,12 +98,13 @@ export default function PetCarePanel() {
         if (!ok) return setAccess('denied')
         setAccess('ok')
         refresh()
+        reloadCare()
       })
       .catch((err) => {
         if (err?.code === 'EXPIRED') return toLogin('expirada', PANEL_PATH)
         setAccess('denied')
       })
-  }, [session, refresh])
+  }, [session, refresh, reloadCare])
 
   useEffect(() => {
     if (!toast) return
@@ -143,8 +155,8 @@ export default function PetCarePanel() {
     dashboard: <Dashboard {...shared} newMessages={newMessages} />,
     mensajes: <MensajesInbox {...shared} />,
     agenda: <AgendaView {...shared} />,
-    guarderia: <Guarderia citas={citas} slots={data.slots} />,
-    mascotas: <Mascotas citas={citas} />,
+    guarderia: careIssue ? <Empty text={careIssue} /> : <PanelBoarding care={care} requests={data.requests} reload={reloadCare} setToast={setToast} />,
+    mascotas: careIssue ? <Empty text={careIssue} /> : <PanelPets care={care} requests={data.requests} reload={reloadCare} setToast={setToast} />,
     clientes: <Clientes citas={citas} messages={messages} />,
     servicios: <Servicios citas={citas} />,
     galeria: <Galeria />,
@@ -233,22 +245,6 @@ function Stat({ label, value, icon: Icon, dark = false, hint }) {
       <p className="mt-4 font-display text-4xl font-medium tabular-nums">{value}</p>
       <p className={`mt-1 text-xs font-semibold uppercase tracking-[0.14em] ${dark ? 'text-[#D9C8FA]' : 'text-[#272235]/55'}`}>{label}</p>
       {hint && <p className={`mt-2 text-xs ${dark ? 'text-[#FFFAF8]/70' : 'text-[#272235]/50'}`}>{hint}</p>}
-    </div>
-  )
-}
-
-function Empty({ text }) {
-  return <div className="rounded-[1.5rem] border border-dashed border-[#5630A8]/30 bg-white/60 p-8 text-center text-[#272235]/60">{text}</div>
-}
-
-function PageTitle({ kicker, title, children }) {
-  return (
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        {kicker && <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#5630A8]">{kicker}</p>}
-        <h1 className="mt-1.5 font-display text-4xl font-medium tracking-[-0.02em] sm:text-5xl">{title}</h1>
-      </div>
-      {children}
     </div>
   )
 }
@@ -625,58 +621,6 @@ function toInput(d) {
 }
 
 // ---------------------------------------------------------------- Secciones de consulta
-
-function Guarderia({ citas, slots }) {
-  const items = [
-    ...citas.filter((c) => c.service === 'Guardería en casa' && c.status !== 'rechazada').map((c) => ({ id: c.id, name: c.name, pet: c.pet, when: c.starts_at, status: c.status })),
-  ]
-  return (
-    <div>
-      <PageTitle kicker="Servicio de guardería" title="Reservas de guardería" />
-      {items.length === 0 ? (
-        <Empty text={`Aún no hay reservas de guardería. ${slots.length ? 'Las citas de guardería aparecerán aquí cuando el cliente elija ese servicio.' : ''}`} />
-      ) : (
-        <div className="grid gap-4 md:grid-cols-2">
-          {items.map((r) => (
-            <div key={r.id} className={CARD}>
-              <p className="font-display text-xl font-medium">{r.name}{r.pet ? ` · ${r.pet}` : ''}</p>
-              <p className="mt-1 text-sm text-[#272235]/60">{r.when ? `${formatDay(new Date(r.when))} · ${formatTime(new Date(r.when))}` : ''}</p>
-              <span className="mt-3 inline-block rounded-full bg-[#2F7FD6]/15 px-3 py-1 text-xs font-semibold text-[#2F7FD6]">{r.status === 'confirmada' ? 'Confirmada' : 'Por confirmar'}</span>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
-
-function Mascotas({ citas }) {
-  const map = new Map()
-  for (const c of citas) {
-    if (!c.pet) continue
-    const key = `${c.pet.toLowerCase()}|${c.name.toLowerCase()}`
-    map.set(key, { pet: c.pet, owner: c.name, count: (map.get(key)?.count ?? 0) + 1 })
-  }
-  const list = [...map.values()]
-  return (
-    <div>
-      <PageTitle kicker="Pacientes" title="Mascotas" />
-      {list.length === 0 ? <Empty text="Cuando un cliente indique el nombre de su mascota en una cita, aparecerá aquí." /> : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {list.map((m) => (
-            <div key={`${m.pet}-${m.owner}`} className={`${CARD} flex items-center gap-4`}>
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[#A98AEF] to-[#5630A8] text-white"><PawPrint size={24} aria-hidden="true" /></span>
-              <div>
-                <p className="font-display text-xl font-medium">{m.pet}</p>
-                <p className="text-sm text-[#272235]/60">Dueño: {m.owner} · {m.count} {m.count === 1 ? 'cita' : 'citas'}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
 
 function Clientes({ citas, messages }) {
   const map = new Map()

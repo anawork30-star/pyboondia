@@ -68,76 +68,70 @@ function Header() {
   )
 }
 
+function Paw({ className }) {
+  return (
+    <svg aria-hidden="true" className={`pointer-events-none absolute ${className}`} viewBox="0 0 24 24" fill="currentColor">
+      <ellipse cx="4.5" cy="10" rx="2" ry="2.6" /><ellipse cx="9" cy="5" rx="2" ry="2.6" /><ellipse cx="15" cy="5" rx="2" ry="2.6" /><ellipse cx="19.5" cy="10" rx="2" ry="2.6" /><path d="M12 11c-3 0-6 4-6 7 0 2 1.5 3 3 3 1.2 0 1.8-.7 3-.7s1.8.7 3 .7c1.5 0 3-1 3-3 0-3-3-7-6-7z" />
+    </svg>
+  )
+}
+
 function Hero({ onMessage, onBook }) {
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#7952D8] via-[#6935C5] to-[#5630A8] pb-20 pt-32 text-[#FFFAF8] sm:pt-36">
-      {/* Huellas decorativas (SVG del propio diseño, sin imágenes nuevas) */}
-      <svg aria-hidden="true" className="pointer-events-none absolute -left-10 top-40 -z-10 h-64 w-64 text-[#A98AEF]/25" viewBox="0 0 24 24" fill="currentColor">
-        <ellipse cx="6" cy="9" rx="2" ry="2.6" /><ellipse cx="10" cy="5" rx="2" ry="2.6" /><ellipse cx="14" cy="5" rx="2" ry="2.6" /><ellipse cx="18" cy="9" rx="2" ry="2.6" /><path d="M12 11c-3 0-6 4-6 7 0 2 1.5 3 3 3 1.2 0 1.8-.7 3-.7s1.8.7 3 .7c1.5 0 3-1 3-3 0-3-3-7-6-7z" />
-      </svg>
-      <div aria-hidden="true" className="absolute left-1/2 top-[58%] -z-10 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#A98AEF]/30 blur-3xl sm:h-[44rem] sm:w-[44rem]" />
+    <section className="relative isolate flex flex-col overflow-hidden bg-[radial-gradient(120%_90%_at_50%_60%,#8A63E6_0%,#6935C5_45%,#5630A8_100%)] pt-28 text-[#FFFAF8] lg:h-[max(100svh,45rem)] lg:pt-32">
+      <Paw className="-left-12 top-44 -z-10 h-72 w-72 -rotate-12 text-[#FFFAF8]/[0.07]" />
+      <Paw className="-right-14 top-24 -z-10 h-72 w-72 rotate-12 text-[#FFFAF8]/[0.07]" />
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p style={{ '--d': '0ms' }} className="pc-rise mx-auto inline-flex items-center gap-2 rounded-full bg-[#FFFAF8]/12 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F0E9FF] ring-1 ring-[#FFFAF8]/25 backdrop-blur">
-          <span className="pc-pulse h-1.5 w-1.5 rounded-full bg-[#D9C8FA]" aria-hidden="true" />
-          El amor también se cuida · {PET_CARE.eyebrow}
+      <div className="relative z-0 px-4 text-center">
+        <p style={{ '--d': '0ms' }} className="pc-rise inline-block rounded-full bg-[#FFFAF8]/12 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F0E9FF] ring-1 ring-[#FFFAF8]/25">
+          El amor también se cuida
         </p>
-
-        <h1 className="pc-rise mx-auto mt-6 max-w-5xl text-center font-display text-[clamp(2.4rem,5.4vw,4.6rem)] font-medium leading-[1.0] tracking-[-0.03em]" style={{ '--d': '150ms' }}>
-          Ellos hacen tu vida más bonita.
-          <span className="mt-1 block italic text-[#D9C8FA] sm:whitespace-nowrap">Nosotros cuidamos la suya.</span>
+        <h1 style={{ '--d': '120ms' }} className="pc-rise mt-5 font-display text-[clamp(2.9rem,8.6vw,8.25rem)] font-semibold leading-[0.93] tracking-[-0.045em]">
+          <span className="block lg:whitespace-nowrap">Ellos hacen tu vida</span>
+          <span className="block">más bonita.</span>
+          <span className="mt-4 block text-[clamp(1.5rem,2.6vw,2.4rem)] font-medium italic leading-tight tracking-[-0.02em] text-[#D9C8FA] lg:sr-only">
+            Nosotros cuidamos la suya.
+          </span>
         </h1>
+      </div>
 
-        <div className="relative mx-auto mt-8 grid items-center gap-8 lg:grid-cols-[1fr_auto_1fr]">
-          {/* Tarjeta flotante izquierda */}
-          <div style={{ '--d': '420ms' }} className="pc-rise order-2 mx-auto w-full max-w-sm rounded-[1.75rem] bg-[#FFFAF8] p-6 text-[#272235] shadow-[0_30px_60px_-20px_rgb(39_34_53/0.55)] lg:order-1 lg:justify-self-end">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5630A8]">Bienestar en casa</p>
-            <p className="mt-2 font-display text-2xl font-medium leading-tight">Chequeos y acompañamiento sin salir de tu hogar</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {['Enfermería a domicilio', 'Guardería en casa'].map((t) => (
-                <span key={t} className="rounded-full bg-[#F0E9FF] px-3 py-1 text-xs font-semibold text-[#5630A8]">{t}</span>
-              ))}
-            </div>
-          </div>
+      {/* Perrito recortado (misma foto del proyecto, sin fondo) montado sobre el título */}
+      <div className="relative z-10 mx-auto mt-4 flex min-h-0 justify-center lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[min(58%,35rem)]">
+        <img
+          src="/images/salvus/cachorro-recortado.webp"
+          alt="Cachorro dorado sentado, sonriendo"
+          width="455"
+          height="865"
+          fetchPriority="high"
+          style={{ '--d': '260ms' }}
+          className="pc-rise h-[24rem] w-auto drop-shadow-[0_30px_40px_rgb(39_34_53/0.45)] sm:h-[30rem] lg:h-full"
+        />
+      </div>
 
-          {/* Perrito protagonista en círculo, con el título encima */}
-          <div style={{ '--d': '260ms' }} className="pc-rise order-1 mx-auto lg:order-2">
-            <div className="relative h-64 w-64 overflow-hidden rounded-full bg-gradient-to-b from-[#D9C8FA] to-[#A98AEF] shadow-[0_40px_80px_-30px_rgb(39_34_53/0.7)] sm:h-80 sm:w-80">
-              <img
-                src="/images/salvus/cachorro-dorado.webp"
-                alt="Perrito dorado sonriendo"
-                width="1024"
-                height="1024"
-                fetchPriority="high"
-                className="pc-float absolute inset-0 h-full w-full scale-110 object-cover object-[50%_20%]"
-              />
-            </div>
+      <div className="relative z-20 mx-auto grid w-full max-w-7xl gap-4 px-5 pb-10 sm:grid-cols-2 sm:px-8 lg:mt-auto lg:grid-cols-[20rem_1fr_22rem] lg:items-end lg:pb-12">
+        <div style={{ '--d': '420ms' }} className="pc-rise order-2 rounded-[1.75rem] bg-[#FFFAF8] p-6 text-[#272235] shadow-[0_30px_60px_-20px_rgb(39_34_53/0.6)] sm:order-1">
+          <p className="font-display text-xl font-semibold leading-tight">Bienestar, acompañamiento y cuidado para quienes hacen parte de nuestra familia.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {['Enfermería a domicilio', 'Guardería en casa'].map((t) => (
+              <span key={t} className="rounded-full bg-[#F0E9FF] px-3 py-1 text-xs font-semibold text-[#5630A8]">{t}</span>
+            ))}
           </div>
-
-          {/* Tarjeta flotante derecha */}
-          <div style={{ '--d': '540ms' }} className="pc-rise order-3 mx-auto w-full max-w-sm rounded-[1.75rem] bg-[#FFFAF8] p-6 text-[#272235] shadow-[0_30px_60px_-20px_rgb(39_34_53/0.55)] lg:justify-self-start">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5630A8]">Tu equipo</p>
-            <p className="mt-2 font-display text-2xl font-medium leading-tight">Hablas con Sara, la persona que cuida a tu mascota</p>
-            <button type="button" onClick={onMessage} className="mt-4 text-sm font-semibold text-[#5630A8] underline-offset-4 hover:underline">
-              Hablar con Sara por WhatsApp →
-            </button>
-          </div>
+          <a href="#servicios" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#5630A8] underline-offset-4 hover:underline">
+            Explorar servicios <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
 
-        <p style={{ '--d': '640ms' }} className="pc-rise mx-auto mt-10 max-w-xl text-center text-lg leading-relaxed text-[#F0E9FF]/90">
-          Bienestar, acompañamiento y cuidado para quienes hacen parte de nuestra familia.
-        </p>
-        <div style={{ '--d': '740ms' }} className="pc-rise mt-8 flex flex-wrap items-center justify-center gap-3">
-          <button type="button" onClick={onBook} className={`${BUTTON} bg-[#FFFAF8] !text-[#5630A8] hover:bg-white`}>
-            Reservar una cita
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </button>
-          <a href="#servicios" className="rounded-full bg-[#272235] px-6 py-4 text-sm font-semibold text-[#FFFAF8] transition-colors hover:bg-[#272235]/80">
-            Explorar servicios
-          </a>
-          <button type="button" onClick={onMessage} className="rounded-full px-6 py-4 text-sm font-semibold text-[#FFFAF8] ring-1 ring-[#FFFAF8]/50 transition-colors hover:bg-[#FFFAF8]/10">
-            Hablar con Sara
-          </button>
+        <div style={{ '--d': '540ms' }} className="pc-rise order-1 rounded-[1.75rem] bg-[#D9C8FA] p-6 text-[#272235] shadow-[0_30px_60px_-20px_rgb(39_34_53/0.6)] sm:order-2 lg:col-start-3">
+          <p aria-hidden="true" className="hidden font-display text-3xl font-semibold italic leading-[1.05] tracking-[-0.02em] text-[#3B2380] lg:block">Nosotros cuidamos la suya.</p>
+          <div className="flex flex-wrap gap-3 lg:mt-5">
+            <button type="button" onClick={onBook} className={BUTTON}>
+              Reservar una cita
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </button>
+            <button type="button" onClick={onMessage} className="rounded-full px-5 py-4 text-sm font-semibold text-[#3B2380] ring-1 ring-[#3B2380]/40 transition-colors hover:bg-[#FFFAF8]">
+              Hablar con Sara
+            </button>
+          </div>
         </div>
       </div>
     </section>
