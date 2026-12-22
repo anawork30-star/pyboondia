@@ -23,8 +23,8 @@ const BUTTON =
 
 
 export default function PetCare() {
-  const [dialog, setDialog] = useState(null) // null | 'cita' | 'mensaje'
-  const open = (mode) => setDialog(mode)
+  const [dialog, setDialog] = useState(null) // { mode, service } | null
+  const open = (mode, service = '') => setDialog({ mode, service })
   return (
     <div className="min-h-dvh bg-[#FFFAF8] font-sans text-[#272235] antialiased selection:bg-[#D9C8FA]">
       <Header />
@@ -34,12 +34,12 @@ export default function PetCare() {
         <Concept />
         <Process />
         <PhotoBand />
-        <Services onBook={() => open('cita')} />
+        <Services onBook={(service) => open('cita', service)} />
         <InstagramWork />
         <Cta onMessage={() => open('mensaje')} />
       </main>
       <Footer />
-      {dialog && <RequestDialog key={dialog} mode={dialog} onClose={() => setDialog(null)} />}
+      {dialog && <RequestDialog key={`${dialog.mode}-${dialog.service}`} mode={dialog.mode} initialService={dialog.service} onClose={() => setDialog(null)} />}
     </div>
   )
 }
@@ -103,19 +103,10 @@ function Hero({ onMessage }) {
 
         {/* Composición animada. Cuando tengas fotos, reemplaza OrbitArt por una <img> dentro de este bloque. */}
         <div className="pc-rise relative mx-auto w-full max-w-md lg:max-w-none" style={{ '--d': '250ms' }}>
-          {/* Imágenes generadas con IA (ilustrativas, no son pacientes reales). */}
-          <div className="relative">
-            <figure className="pc-float-slow relative ml-auto w-[82%] overflow-hidden rounded-[2.25rem] shadow-[0_30px_70px_-30px_rgb(86_48_168/0.7)] ring-1 ring-[#5630A8]/10">
-              <img src="/images/salvus/perro-sofa.webp" alt="Perro feliz sentado en un sofá con cojines morados" width="1080" height="1080" className="block h-auto w-full" fetchPriority="high" />
-            </figure>
-            <figure className="pc-float absolute bottom-[-6%] left-0 w-[46%] overflow-hidden rounded-[1.75rem] border-4 border-[#FFFAF8] shadow-[0_24px_50px_-22px_rgb(39_34_53/0.6)]">
-              <img src="/images/salvus/gato-manta.webp" alt="Gato atigrado descansando en una manta morada" width="1080" height="1350" className="block h-auto w-full" loading="lazy" />
-            </figure>
-            <figure className="pc-float-slow absolute right-0 top-[-4%] w-[36%] overflow-hidden rounded-[1.5rem] border-4 border-[#FFFAF8] shadow-[0_24px_50px_-22px_rgb(39_34_53/0.6)]">
-              <img src="/images/salvus/veterinaria-domicilio.webp" alt="Veterinaria revisando a un perro en casa" width="1080" height="1350" className="block h-auto w-full" loading="lazy" />
-            </figure>
-
-          </div>
+          {/* Imagen de portada generada con IA (ilustrativa, no son pacientes reales). Se muestra completa, sin recortes. */}
+          <figure className="pc-float-slow relative overflow-hidden rounded-[2.25rem] shadow-[0_30px_70px_-30px_rgb(86_48_168/0.7)] ring-1 ring-[#5630A8]/10">
+            <img src="/images/salvus/portada-perrito-corgi.webp" alt="Mujer jugando con un corgi con una pelota sobre fondo morado" width="1344" height="756" className="block h-auto w-full" fetchPriority="high" />
+          </figure>
           <div className="pc-float absolute -left-2 top-8 flex items-center gap-3 rounded-2xl bg-[#FFFAF8] px-4 py-3 shadow-[0_18px_40px_-18px_rgb(86_48_168/0.45)] ring-1 ring-[#5630A8]/10 sm:-left-10">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-[#D9C8FA] text-[#5630A8]">
               <HeartPulse size={18} aria-hidden="true" />
@@ -259,7 +250,7 @@ function Services({ onBook }) {
                   </span>
                   <h3 className="mt-8 font-display text-2xl font-medium tracking-[-0.01em]">{s.title}</h3>
                   <p className={`mt-3 leading-relaxed ${t.text}`}>{s.text}</p>
-                  <button type="button" onClick={onBook} className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">
+                  <button type="button" onClick={() => onBook(s.title)} className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">
                     Agendar
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </button>

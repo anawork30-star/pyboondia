@@ -6,7 +6,7 @@ export const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17] // inicio de cada bl
 
 /** Color por línea de negocio, para que Sara distinga cada cita de un vistazo. */
 export const SERVICE_COLORS = {
-  'Chequeo de bienestar': '#5630A8',
+  'Chequeos de bienestar': '#5630A8',
   'Rutinas y acompañamiento': '#E0A030',
   'Cuidado en casa': '#1FA37A',
   'Bienestar y estética': '#E4568A',
@@ -14,7 +14,7 @@ export const SERVICE_COLORS = {
 }
 export const colorForService = (service) => SERVICE_COLORS[service] ?? '#A98AEF'
 
-export const SERVICE_OPTIONS = ['Chequeo de bienestar', 'Rutinas y acompañamiento', 'Cuidado en casa', 'Bienestar y estética', 'No estoy seguro']
+export const SERVICE_OPTIONS = ['Chequeos de bienestar', 'Rutinas y acompañamiento', 'Cuidado en casa', 'Bienestar y estética', 'No estoy seguro']
 
 const MESSAGES = {
   SLOT_BUSY: 'Ese horario ya no está disponible. Elige otro, por favor.',
@@ -158,4 +158,22 @@ export async function deleteBlock(id) {
   const supabase = await client()
   const { error } = await supabase.from('pet_care_slots').delete().eq('id', id)
   if (error) throw error
+}
+
+// ---------------------------------------------------------------- WhatsApp de Sara
+
+/** Número de WhatsApp de Sara (solo dígitos, con indicativo). Se configura con VITE_PETCARE_WHATSAPP. */
+export const PETCARE_WHATSAPP = String(import.meta.env.VITE_PETCARE_WHATSAPP ?? '').replace(/\D/g, '')
+
+/** Enlace de WhatsApp con el mensaje ya armado: servicio, pregunta y origen (la página web). */
+export function buildWhatsAppUrl({ name, phone, service, message }) {
+  if (!PETCARE_WHATSAPP) return ''
+  const text = [
+    'Hola Sara, te escribo desde la página web de SALVUS.',
+    `Nombre: ${name}`,
+    `Teléfono: ${phone}`,
+    `Servicio: ${service}`,
+    `Mi pregunta: ${message}`,
+  ].join('\n')
+  return `https://wa.me/${PETCARE_WHATSAPP}?text=${encodeURIComponent(text)}`
 }

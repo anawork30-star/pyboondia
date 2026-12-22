@@ -3,6 +3,7 @@ import { ArrowUpRight, CalendarDays, CheckCircle2, LoaderCircle, MessageCircleHe
 import { MEDELLIN_BARRIOS } from '../../data/medellin.js'
 import {
   HOURS,
+  buildWhatsAppUrl,
   SERVICE_OPTIONS,
   fetchBusy,
   formatDay,
@@ -23,14 +24,15 @@ const LABEL = 'mb-1.5 block text-sm font-semibold text-[#272235]'
  * mode: 'cita' (elige un horario libre y deja tus datos) | 'mensaje' (solo escribe a Sara).
  * La cita queda como solicitud: Sara la confirma y entonces el horario se bloquea.
  */
-export default function RequestDialog({ mode, onClose }) {
+export default function RequestDialog({ mode, initialService = '', onClose }) {
   const ref = useRef(null)
   const days = useMemo(() => nextDays(7), [])
   const [busy, setBusy] = useState(null) // null = cargando
   const [loadError, setLoadError] = useState('')
   const [day, setDay] = useState(days[0])
   const [hour, setHour] = useState(null)
-  const [form, setForm] = useState({ name: '', email: '', phone: '', pet: '', service: '', address: '', barrio: '', message: '', consent: false })
+  const [form, setForm] = useState({ name: '', email: '', phone: '', pet: '', service: initialService, address: '', barrio: '', message: '', consent: false })
+  const [waUrl, setWaUrl] = useState('')
   const [status, setStatus] = useState('idle') // idle | sending | done
   const [error, setError] = useState('')
   const [now] = useState(() => new Date())
@@ -68,6 +70,7 @@ export default function RequestDialog({ mode, onClose }) {
     if (!form.consent) return setError('Marca la autorización para tratar tus datos.')
     if (isCita && !hour && hour !== 0) return setError('Elige un horario libre.')
     if (isCita && form.address.trim().length < 5) return setError('Escribe la dirección donde será la cita (calle, carrera, número y barrio).')
+    if (!form.service) return setError('Elige el servicio que te interesa.')
     if (!isCita && form.message.trim().length < 5) return setError('Cuéntale a Sara en qué te podemos ayudar.')
 
     setStatus('sending')
@@ -86,6 +89,7 @@ export default function RequestDialog({ mode, onClose }) {
         start: range?.start,
         end: range?.end,
       })
+      if (!isCita) setWaUrl(buildWhatsAppUrl({ name: form.name.trim(), phone: form.phone.trim(), service: form.service, message: form.message.trim() }))
       setStatus('done')
     } catch (err) {
       console.error('[SALVUS agenda]', err)
@@ -122,7 +126,13 @@ export default function RequestDialog({ mode, onClose }) {
               ? 'Sara revisará el horario y te escribirá para confirmarlo.'
               : 'Sara te responderá al contacto que nos dejaste.'}
           </p>
-          <button type="button" onClick={onClose} className="mt-8 rounded-full bg-[#5630A8] px-7 py-3 text-sm font-semibold text-[#FFFAF8] transition-colors hover:bg-[#7952D8]">
+          {waUrl && (
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#1FA37A] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#178a66]">
+              Abrir WhatsApp de Sara
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          )}
+          <button type="button" onClick={onClose} className="mt-3 block w-full rounded-full px-7 py-3 text-sm font-semibold text-[#5630A8] transition-colors hover:bg-[#F0E9FF] sm:mx-auto sm:inline-block sm:w-auto">
             Cerrar
           </button>
         </div>
@@ -226,29 +236,29 @@ export default function RequestDialog({ mode, onClose }) {
             </div>
           </div>
 
-          {isCita && (
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {isCita && (
               <div>
                 <label htmlFor={`${uid}-pet`} className={LABEL}>
                   Nombre de tu mascota
                 </label>
                 <input id={`${uid}-pet`} className={INPUT} maxLength={60} value={form.pet} onChange={(e) => set('pet', e.target.value)} />
               </div>
-              <div>
-                <label htmlFor={`${uid}-service`} className={LABEL}>
-                  ¿Qué necesitas?
-                </label>
-                <select id={`${uid}-service`} className={INPUT} value={form.service} onChange={(e) => set('service', e.target.value)}>
-                  <option value="">Elige un servicio</option>
-                  {SERVICE_OPTIONS.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            )}
+            <div>
+              <label htmlFor={`${uid}-service`} className={LABEL}>
+                ¿Qué servicio necesitas?
+              </label>
+              <select id={`${uid}-service`} className={INPUT} value={form.service} onChange={(e) => set('service', e.target.value)}>
+                <option value="">Elige un servicio</option>
+                {SERVICE_OPTIONS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
             </div>
-          )}
+          </div>
 
           {isCita && (
             <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_12rem]">

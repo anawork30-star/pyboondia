@@ -235,7 +235,7 @@ function MapaDia({ items }) {
           <p className="min-w-[12rem] text-center font-semibold">{day.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (c) => c.toUpperCase())}</p>
           <button type="button" aria-label="Día siguiente" onClick={() => setDay(addDaysLocal(day, 1))} className="grid h-10 w-10 place-items-center rounded-full bg-[#F0E9FF] text-[#5630A8]"><ChevronRight size={18} aria-hidden="true" /></button>
         </div>
-        <p className="text-sm text-[#272235]/60">{dayItems.length} {dayItems.length === 1 ? 'parada' : 'paradas'}{multi ? ' · ruta en moto' : ''}</p>
+        <p className="rounded-full bg-[#F0E9FF] px-3 py-1 text-sm font-semibold text-[#5630A8]">{dayItems.length} {dayItems.length === 1 ? 'parada' : 'paradas'}{multi ? ' · ruta en moto' : ''}</p>
       </div>
       <CitasMap items={dayItems} route={multi} />
       {multi && (
@@ -251,7 +251,6 @@ function MapaDia({ items }) {
           ))}
         </ol>
       )}
-      <p className="text-sm text-[#272235]/60">Los puntos se ubican por barrio y la ruta es una guía aproximada. Morado oscuro o color del servicio: confirmadas. Morado claro: por confirmar.</p>
     </div>
   )
 }
