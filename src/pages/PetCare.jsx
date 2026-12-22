@@ -14,7 +14,7 @@ const ICONS = { HeartPulse, CalendarHeart, House, Sparkles }
 
 const TONES = {
   white: { card: 'bg-[#FFFFFF] text-[#042E3A]', icon: 'bg-[#17808A] text-white', text: 'text-[#042E3A]/70', ring: 'ring-[#042E3A]/5' },
-  lila: { card: 'bg-[#F6AEBC] text-[#042E3A]', icon: 'bg-[#0D6C75] text-white', text: 'text-[#042E3A]/75', ring: 'ring-[#0D6C75]/10' },
+  lila: { card: 'bg-[#FBD5DD] text-[#042E3A]', icon: 'bg-[#0D6C75] text-white', text: 'text-[#042E3A]/75', ring: 'ring-[#0D6C75]/10' },
   violet: { card: 'bg-[#0D6C75] text-[#FFFFFF]', icon: 'bg-[#FFFFFF] text-[#0D6C75]', text: 'text-[#FFFFFF]/80', ring: 'ring-white/10' },
 }
 
@@ -114,7 +114,7 @@ function Hero({ onMessage, onBook }) {
           </a>
         </div>
 
-        <div style={{ '--d': '540ms' }} className="pc-rise order-1 rounded-[1.75rem] bg-[#F6AEBC] p-6 text-[#042E3A] shadow-[0_30px_60px_-20px_rgb(4_46_58/0.6)] sm:order-2 lg:col-start-3">
+        <div style={{ '--d': '540ms' }} className="pc-rise order-1 rounded-[1.75rem] bg-[#FBD5DD] p-6 text-[#042E3A] shadow-[0_30px_60px_-20px_rgb(4_46_58/0.6)] sm:order-2 lg:col-start-3">
           <p aria-hidden="true" className="hidden font-display text-3xl font-semibold italic leading-[1.05] tracking-[-0.02em] text-[#042E3A] lg:block">Nosotros cuidamos la suya.</p>
           <div className="flex flex-wrap gap-3 lg:mt-5">
             <button type="button" onClick={onBook} className={BUTTON}>
@@ -136,7 +136,7 @@ const MARQUEE = ['Calma', 'Cercanía', 'Seguimiento', 'Amor incondicional', 'Bie
 function Marquee() {
   const row = [...MARQUEE, ...MARQUEE]
   return (
-    <div aria-hidden="true" className="relative overflow-hidden bg-[#F6AEBC] py-5 text-[#042E3A]">
+    <div aria-hidden="true" className="relative overflow-hidden bg-[#FBD5DD] py-5 text-[#042E3A]">
       <div className="pc-marquee flex w-max gap-10 whitespace-nowrap font-display text-2xl italic sm:text-3xl">
         {row.map((word, i) => (
           <span key={i} className="flex items-center gap-10">
@@ -157,7 +157,7 @@ const STEPS = [
 
 function Process() {
   return (
-    <section aria-labelledby="proceso" className="relative bg-[#FFFFFF] py-24 sm:py-32">
+    <section aria-labelledby="proceso" className="relative bg-[#FFFFFF] pb-12 pt-8 sm:pb-14 sm:pt-8">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0D6C75]">Cómo trabajamos</p>
@@ -165,7 +165,7 @@ function Process() {
             Tres pasos, <span className="italic text-[#0D6C75]">sin prisa</span>
           </h2>
         </Reveal>
-        <div className="relative mt-16">
+        <div className="relative mt-10">
           <DrawLine className="absolute left-0 right-0 top-10 hidden h-10 w-full md:block" />
           <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
             {STEPS.map((step, i) => (
@@ -186,7 +186,7 @@ function Process() {
 
 function Concept() {
   return (
-    <section aria-labelledby="concepto" className="relative bg-[#FFFFFF] py-24 sm:py-32">
+    <section aria-labelledby="concepto" className="relative bg-[#FFFFFF] pb-4 pt-12 sm:pb-6 sm:pt-14">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <Reveal>
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0D6C75]">Nuestra promesa</p>
@@ -232,7 +232,7 @@ function PhotoBand() {
 
 function Services({ onBook }) {
   return (
-    <section id="servicios" aria-labelledby="servicios-titulo" className="relative bg-[#E8F9FA] py-24 sm:py-32">
+    <section id="servicios" aria-labelledby="servicios-titulo" className="relative bg-[#E8F9FA] py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -244,7 +244,7 @@ function Services({ onBook }) {
           <p className="max-w-xs text-sm leading-relaxed text-[#042E3A]/65">Textos de referencia; Sara los ajustará a su oferta real.</p>
         </Reveal>
 
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2">
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2">
           {PET_CARE.services.map((s, i) => {
             const Icon = ICONS[s.icon] ?? Sparkles
             const t = TONES[s.tone]
@@ -275,7 +275,7 @@ function Services({ onBook }) {
 
 function InstagramWork() {
   return (
-    <section id="instagram" className="bg-[#FFFFFF] px-5 py-20 sm:px-8 sm:py-28">
+    <section id="instagram" className="bg-[#FFFFFF] px-5 py-12 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -307,8 +307,8 @@ function InstagramWork() {
 
 function Cta({ onMessage }) {
   return (
-    <section aria-labelledby="cta" className="bg-[#FFFFFF] px-5 py-24 sm:px-8 sm:py-32">
-      <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[3rem] bg-gradient-to-br from-[#0D6C75] via-[#17808A] to-[#7BD6D9] px-8 py-16 text-center text-[#FFFFFF] shadow-[0_40px_100px_-40px_rgb(4_46_58/0.8)] sm:px-16 sm:py-24">
+    <section aria-labelledby="cta" className="bg-[#FFFFFF] px-5 py-10 sm:px-8 sm:py-12">
+      <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[3rem] bg-gradient-to-br from-[#0D6C75] via-[#17808A] to-[#7BD6D9] px-8 py-12 text-center text-[#FFFFFF] shadow-[0_40px_100px_-40px_rgb(4_46_58/0.8)] sm:px-16 sm:py-16">
         <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[#BDEDEF]/25 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-[#E8F9FA]/20 blur-3xl" />
         <Logo className="relative mx-auto h-36 w-auto brightness-0 invert" />
