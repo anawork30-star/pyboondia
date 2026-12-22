@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, CalendarHeart, HeartPulse, House, PawPrint, Sparkles } from 'lucide-react'
+import { ArrowUpRight, CalendarHeart, Footprints, HeartPulse, House, PawPrint } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import { PET_CARE, INSTAGRAM } from '../data/petCare'
 import { DrawLine } from '../components/PetCareVisuals.jsx'
@@ -11,7 +11,7 @@ import './petcare.css'
 // Subpágina de marca "SALVUS". Su identidad es independiente del sitio de la agencia:
 // colores del manual de marca (clases con sus hex), tipografía editorial y composiciones asimétricas.
 
-const ICONS = { HeartPulse, CalendarHeart, House, Sparkles }
+const ICONS = { HeartPulse, CalendarHeart, House, Footprints }
 
 const TONES = {
   white: { card: 'bg-[#FFFFFF] text-[#042E3A]', icon: 'bg-[#17808A] text-white', text: 'text-[#042E3A]/70', ring: 'ring-[#042E3A]/5' },
@@ -228,7 +228,7 @@ function Services({ onBook }) {
 
         <ul className="mt-10 grid gap-6 sm:grid-cols-2">
           {PET_CARE.services.map((s, i) => {
-            const Icon = ICONS[s.icon] ?? Sparkles
+            const Icon = ICONS[s.icon] ?? PawPrint
             const t = TONES[s.tone]
             return (
               <Reveal as="li" key={s.id} delay={i * 110} className="list-none">

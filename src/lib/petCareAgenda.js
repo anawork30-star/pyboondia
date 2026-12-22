@@ -9,13 +9,13 @@ export const SERVICE_COLORS = {
   'Chequeos de bienestar': '#0D6C75',
   'Rutinas y acompañamiento': '#E0A030',
   'Cuidado en casa': '#6E8B1F',
-  'Bienestar y estética': '#17A2C4',
+  Paseos: '#17A2C4',
   'Guardería en casa': '#2F7FD6',
   'No estoy seguro': '#6B7280',
 }
 export const colorForService = (service) => SERVICE_COLORS[service] ?? '#7BD6D9'
 
-export const SERVICE_OPTIONS = ['Chequeos de bienestar', 'Rutinas y acompañamiento', 'Cuidado en casa', 'Guardería en casa', 'Bienestar y estética', 'No estoy seguro']
+export const SERVICE_OPTIONS = ['Chequeos de bienestar', 'Rutinas y acompañamiento', 'Cuidado en casa', 'Guardería en casa', 'Paseos', 'No estoy seguro']
 
 const MESSAGES = {
   SLOT_BUSY: 'Ese horario ya no está disponible. Elige otro, por favor.',
