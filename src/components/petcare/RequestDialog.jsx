@@ -16,9 +16,9 @@ import {
 } from '../../lib/petCareAgenda.js'
 
 const INPUT =
-  'w-full rounded-2xl border border-[#272235]/15 bg-white px-4 py-3 text-[15px] text-[#272235] placeholder:text-[#272235]/40 transition-colors hover:border-[#5630A8]/40 focus:border-[#5630A8] focus:outline-none focus:ring-4 focus:ring-[#5630A8]/15'
+  'w-full rounded-2xl border border-[#042E3A]/15 bg-white px-4 py-3 text-[15px] text-[#042E3A] placeholder:text-[#042E3A]/40 transition-colors hover:border-[#0D6C75]/40 focus:border-[#0D6C75] focus:outline-none focus:ring-4 focus:ring-[#0D6C75]/15'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const LABEL = 'mb-1.5 block text-sm font-semibold text-[#272235]'
+const LABEL = 'mb-1.5 block text-sm font-semibold text-[#042E3A]'
 
 /**
  * mode: 'cita' (elige un horario libre y deja tus datos) | 'mensaje' (solo escribe a Sara).
@@ -111,17 +111,17 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
       }}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-labelledby={`${uid}-title`}
-      className="m-auto max-h-[92dvh] w-[min(40rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-x-hidden overflow-y-auto rounded-[2rem] bg-[#FFFAF8] p-0 text-[#272235] shadow-2xl backdrop:bg-[#272235]/50 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[92dvh] w-[min(40rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-x-hidden overflow-y-auto rounded-[2rem] bg-[#FFFFFF] p-0 text-[#042E3A] shadow-2xl backdrop:bg-[#042E3A]/50 backdrop:backdrop-blur-sm"
     >
       {status === 'done' ? (
         <div className="p-8 text-center sm:p-12">
-          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#D9C8FA] text-[#5630A8]">
+          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#BDEDEF] text-[#0D6C75]">
             <CheckCircle2 size={32} aria-hidden="true" />
           </span>
           <h2 id={`${uid}-title`} className="mt-6 font-display text-3xl font-medium">
             {isCita ? '¡Recibimos tu solicitud!' : '¡Mensaje enviado!'}
           </h2>
-          <p className="mx-auto mt-3 max-w-sm text-[#272235]/70">
+          <p className="mx-auto mt-3 max-w-sm text-[#042E3A]/70">
             {isCita
               ? 'Sara revisará el horario y te escribirá para confirmarlo.'
               : 'Sara te responderá al contacto que nos dejaste.'}
@@ -132,7 +132,7 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           )}
-          <button type="button" onClick={onClose} className="mt-3 block w-full rounded-full px-7 py-3 text-sm font-semibold text-[#5630A8] transition-colors hover:bg-[#F0E9FF] sm:mx-auto sm:inline-block sm:w-auto">
+          <button type="button" onClick={onClose} className="mt-3 block w-full rounded-full px-7 py-3 text-sm font-semibold text-[#0D6C75] transition-colors hover:bg-[#E8F9FA] sm:mx-auto sm:inline-block sm:w-auto">
             Cerrar
           </button>
         </div>
@@ -140,12 +140,12 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
         <form onSubmit={submit} noValidate className="min-w-0 p-6 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8]">SALVUS</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0D6C75]">SALVUS</p>
               <h2 id={`${uid}-title`} className="mt-2 font-display text-3xl font-medium tracking-[-0.02em]">
                 {title}
               </h2>
             </div>
-            <button type="button" onClick={onClose} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white ring-1 ring-[#272235]/10 hover:bg-[#F0E9FF]" aria-label="Cerrar">
+            <button type="button" onClick={onClose} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white ring-1 ring-[#042E3A]/10 hover:bg-[#E8F9FA]" aria-label="Cerrar">
               <X size={18} aria-hidden="true" />
             </button>
           </div>
@@ -153,7 +153,7 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
           {isCita && (
             <fieldset className="mt-7 min-w-0">
               <legend className="mb-3 flex items-center gap-2 text-sm font-semibold">
-                <CalendarDays size={16} className="text-[#5630A8]" aria-hidden="true" /> Elige un horario
+                <CalendarDays size={16} className="text-[#0D6C75]" aria-hidden="true" /> Elige un horario
               </legend>
               <div role="tablist" aria-label="Días" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2">
                 {days.map((d) => (
@@ -167,7 +167,7 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
                       setHour(null)
                     }}
                     className={`shrink-0 rounded-2xl px-4 py-2.5 text-sm font-semibold transition-colors ${
-                      d.getTime() === day.getTime() ? 'bg-[#5630A8] text-[#FFFAF8]' : 'bg-white text-[#272235]/70 ring-1 ring-[#272235]/10 hover:text-[#5630A8]'
+                      d.getTime() === day.getTime() ? 'bg-[#0D6C75] text-[#FFFFFF]' : 'bg-white text-[#042E3A]/70 ring-1 ring-[#042E3A]/10 hover:text-[#0D6C75]'
                     }`}
                   >
                     {formatDay(d)}
@@ -176,7 +176,7 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
               </div>
 
               {busy === null && (
-                <p className="mt-3 flex items-center gap-2 text-sm text-[#272235]/60" role="status">
+                <p className="mt-3 flex items-center gap-2 text-sm text-[#042E3A]/60" role="status">
                   <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> Revisando disponibilidad…
                 </p>
               )}
@@ -197,10 +197,10 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
                           onClick={() => setHour(h)}
                           className={`w-full rounded-2xl px-2 py-3 text-sm font-semibold transition-all duration-200 ${
                             selected
-                              ? 'bg-[#5630A8] text-[#FFFAF8] shadow-[0_12px_24px_-12px_rgb(86_48_168/0.8)]'
+                              ? 'bg-[#0D6C75] text-[#FFFFFF] shadow-[0_12px_24px_-12px_rgb(4_46_58/0.8)]'
                               : free
-                                ? 'bg-white text-[#272235] ring-1 ring-[#5630A8]/25 hover:-translate-y-0.5 hover:ring-[#5630A8]'
-                                : 'cursor-not-allowed bg-[#272235]/5 text-[#272235]/35 line-through'
+                                ? 'bg-white text-[#042E3A] ring-1 ring-[#0D6C75]/25 hover:-translate-y-0.5 hover:ring-[#0D6C75]'
+                                : 'cursor-not-allowed bg-[#042E3A]/5 text-[#042E3A]/35 line-through'
                           }`}
                         >
                           {formatTime(start)}
@@ -211,7 +211,7 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
                   })}
                 </ul>
               )}
-              <p className="mt-3 text-xs text-[#272235]/55">Por privacidad solo vemos si un horario está ocupado, no los detalles de la agenda.</p>
+              <p className="mt-3 text-xs text-[#042E3A]/55">Por privacidad solo vemos si un horario está ocupado, no los detalles de la agenda.</p>
             </fieldset>
           )}
 
@@ -224,13 +224,13 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
             </div>
             <div>
               <label htmlFor={`${uid}-email`} className={LABEL}>
-                Correo electrónico <span className="text-[#5630A8]">*</span>
+                Correo electrónico <span className="text-[#0D6C75]">*</span>
               </label>
               <input id={`${uid}-email`} type="email" required className={INPUT} maxLength={254} autoComplete="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
             </div>
             <div>
               <label htmlFor={`${uid}-phone`} className={LABEL}>
-                Teléfono <span className="text-[#5630A8]">*</span>
+                Teléfono <span className="text-[#0D6C75]">*</span>
               </label>
               <input id={`${uid}-phone`} type="tel" required className={INPUT} maxLength={24} autoComplete="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
             </div>
@@ -298,8 +298,8 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
             />
           </div>
 
-          <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed text-[#272235]/75">
-            <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#5630A8]" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} />
+          <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed text-[#042E3A]/75">
+            <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#0D6C75]" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} />
             <span>
               Autorizo que SALVUS use mis datos para responder esta solicitud, según su política de privacidad.
             </span>
@@ -312,14 +312,14 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
           )}
 
           <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex items-center gap-2 text-xs text-[#272235]/55">
+            <p className="flex items-center gap-2 text-xs text-[#042E3A]/55">
               <MessageCircleHeart size={14} aria-hidden="true" />
               {isCita ? 'Sara confirma cada cita antes de bloquear el horario.' : 'Respondemos por el contacto que nos dejes.'}
             </p>
             <button
               type="submit"
               disabled={status === 'sending' || (isCita && busy === null)}
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#5630A8] px-7 py-3.5 text-sm font-semibold text-[#FFFAF8] shadow-[0_14px_34px_-14px_rgb(86_48_168/0.7)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[#7952D8] disabled:cursor-not-allowed disabled:opacity-60"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#0D6C75] px-7 py-3.5 text-sm font-semibold text-[#FFFFFF] shadow-[0_14px_34px_-14px_rgb(4_46_58/0.7)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[#17808A] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === 'sending' && <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />}
               {isCita ? 'Solicitar esta hora' : 'Enviar mensaje'}

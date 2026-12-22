@@ -35,8 +35,8 @@ export default function CitasMap({ items, route = false }) {
         const angle = (i / Math.max(list.length, 1)) * Math.PI * 2
         const lat = c.lat + Math.sin(angle) * 0.0025
         const lng = c.lng + Math.cos(angle) * 0.0025
-        const color = it.service ? colorForService(it.service) : it.status === 'confirmada' ? '#5630A8' : '#A98AEF'
-        const marker = L.circleMarker([lat, lng], { radius: 9, color: '#FFFAF8', weight: 2, fillColor: color, fillOpacity: 0.95 })
+        const color = it.service ? colorForService(it.service) : it.status === 'confirmada' ? '#0D6C75' : '#7BD6D9'
+        const marker = L.circleMarker([lat, lng], { radius: 9, color: '#FFFFFF', weight: 2, fillColor: color, fillOpacity: 0.95 })
         const when = new Date(it.starts_at).toLocaleString('es-CO', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
         marker.bindPopup(
           `<strong>${escapeHtml(it.name)}${it.pet ? ' · ' + escapeHtml(it.pet) : ''}</strong><br/>${escapeHtml(when)}<br/>${escapeHtml(it.address ?? '')}<br/><em>${it.status === 'confirmada' ? 'Confirmada' : 'Por confirmar'}</em>`,
@@ -55,13 +55,13 @@ export default function CitasMap({ items, route = false }) {
           return { it, i, lat: c.lat, lng: c.lng }
         })
       if (stops.length > 1) {
-        L.polyline(stops.map((x) => [x.lat, x.lng]), { color: '#5630A8', weight: 4, dashArray: '8 8', opacity: 0.8 }).addTo(layer.current)
+        L.polyline(stops.map((x) => [x.lat, x.lng]), { color: '#0D6C75', weight: 4, dashArray: '8 8', opacity: 0.8 }).addTo(layer.current)
       }
       stops.forEach((x) => {
-        const color = x.it.service ? colorForService(x.it.service) : '#5630A8'
+        const color = x.it.service ? colorForService(x.it.service) : '#0D6C75'
         const icon = L.divIcon({
           className: '',
-          html: `<div style="background:${color};color:#FFFAF8;border:3px solid #FFFAF8;border-radius:999px;width:30px;height:30px;display:grid;place-items:center;font:700 13px system-ui;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)">${x.i + 1}</div>`,
+          html: `<div style="background:${color};color:#FFFFFF;border:3px solid #FFFFFF;border-radius:999px;width:30px;height:30px;display:grid;place-items:center;font:700 13px system-ui;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)">${x.i + 1}</div>`,
           iconSize: [30, 30],
           iconAnchor: [15, 15],
         })
@@ -79,7 +79,7 @@ export default function CitasMap({ items, route = false }) {
 
   useEffect(() => () => map.current?.remove(), [])
 
-  return <div ref={el} className="h-[28rem] w-full overflow-hidden rounded-[2rem] ring-1 ring-[#272235]/10" role="region" aria-label="Mapa de citas en Medellín" />
+  return <div ref={el} className="h-[28rem] w-full overflow-hidden rounded-[2rem] ring-1 ring-[#042E3A]/10" role="region" aria-label="Mapa de citas en Medellín" />
 }
 
 function escapeHtml(s) {

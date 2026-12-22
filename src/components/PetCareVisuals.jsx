@@ -13,7 +13,7 @@ export function PawTrail({ className = '' }) {
   return (
     <svg viewBox="0 0 230 110" className={className} aria-hidden="true">
       {paws.map((p, i) => (
-        <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.r})`} style={{ color: '#5630A8' }}>
+        <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.r})`} style={{ color: '#0D6C75' }}>
           <g className="pc-step" style={{ '--d': `${400 + i * 260}ms` }}>
           <g fill="currentColor" opacity={i % 2 ? 0.55 : 0.85}>
             <ellipse cx="0" cy="8" rx="9" ry="7.5" />
@@ -33,14 +33,14 @@ export function PawTrail({ className = '' }) {
 export function OrbitArt({ label }) {
   return (
     <div role="img" aria-label={label} className="relative mx-auto aspect-square w-full max-w-[34rem]">
-      <div className="pc-blob absolute inset-[6%] bg-gradient-to-br from-[#A98AEF] via-[#7952D8] to-[#5630A8] shadow-[0_50px_100px_-40px_rgb(86_48_168/0.7)]" />
-      <div className="pc-blob absolute inset-[14%] bg-gradient-to-tr from-[#D9C8FA]/50 to-transparent mix-blend-soft-light [animation-delay:-5s]" />
+      <div className="pc-blob absolute inset-[6%] bg-gradient-to-br from-[#7BD6D9] via-[#17808A] to-[#0D6C75] shadow-[0_50px_100px_-40px_rgb(86_48_168/0.7)]" />
+      <div className="pc-blob absolute inset-[14%] bg-gradient-to-tr from-[#BDEDEF]/50 to-transparent mix-blend-soft-light [animation-delay:-5s]" />
       <div className="absolute inset-0 grid place-items-center">
-        <div className="pc-orbit relative h-[80%] w-[80%] rounded-full border border-dashed border-[#FFFAF8]/40">
+        <div className="pc-orbit relative h-[80%] w-[80%] rounded-full border border-dashed border-[#FFFFFF]/40">
           {[0, 90, 180, 270].map((deg) => (
             <span
               key={deg}
-              className="absolute left-1/2 top-0 -ml-4 -mt-4 grid h-8 w-8 place-items-center rounded-full bg-[#FFFAF8] text-[#5630A8] shadow-md"
+              className="absolute left-1/2 top-0 -ml-4 -mt-4 grid h-8 w-8 place-items-center rounded-full bg-[#FFFFFF] text-[#0D6C75] shadow-md"
               style={{ transform: `rotate(${deg}deg)` }}
             >
               <span className="pc-orbit-rev grid place-items-center" style={{ transform: `rotate(-${deg}deg)` }}>
@@ -51,7 +51,7 @@ export function OrbitArt({ label }) {
         </div>
       </div>
       <div className="absolute inset-0 grid place-items-center">
-        <PawPrint size={96} strokeWidth={1} className="pc-float text-[#FFFAF8]/90" aria-hidden="true" />
+        <PawPrint size={96} strokeWidth={1} className="pc-float text-[#FFFFFF]/90" aria-hidden="true" />
       </div>
     </div>
   )
@@ -70,7 +70,7 @@ export function DrawLine({ className = '' }) {
   }, [])
   return (
     <svg ref={ref} viewBox="0 0 800 40" preserveAspectRatio="none" className={className} aria-hidden="true">
-      <path d="M10 20 C 200 0, 300 40, 400 20 S 600 0, 790 20" fill="none" stroke="#7952D8" strokeWidth="2" strokeLinecap="round" className={`pc-line ${on ? 'is-on' : ''}`} />
+      <path d="M10 20 C 200 0, 300 40, 400 20 S 600 0, 790 20" fill="none" stroke="#17808A" strokeWidth="2" strokeLinecap="round" className={`pc-line ${on ? 'is-on' : ''}`} />
     </svg>
   )
 }

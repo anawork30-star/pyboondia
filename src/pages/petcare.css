@@ -31,8 +31,8 @@
   to { stroke-dashoffset: 0; }
 }
 @keyframes pc-pulse {
-  0% { box-shadow: 0 0 0 0 rgb(121 82 216 / 0.45); }
-  100% { box-shadow: 0 0 0 22px rgb(121 82 216 / 0); }
+  0% { box-shadow: 0 0 0 0 rgb(123 214 217 / 0.45); }
+  100% { box-shadow: 0 0 0 22px rgb(123 214 217 / 0); }
 }
 @keyframes pc-shimmer {
   0% { background-position: -200% 0; }
@@ -55,7 +55,7 @@
 .pc-line.is-on { animation: pc-draw 1.6s ease-out forwards; }
 .pc-pulse { animation: pc-pulse 2.4s ease-out infinite; }
 .pc-shine {
-  background-image: linear-gradient(110deg, transparent 35%, rgb(255 250 248 / 0.45) 50%, transparent 65%);
+  background-image: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
   background-size: 250% 100%;
   animation: pc-shimmer 4s ease-in-out infinite;
 }
@@ -65,4 +65,10 @@
   .pc-rise, .pc-step { opacity: 1; animation: none; }
   .pc-blob, .pc-float, .pc-float-slow, .pc-orbit, .pc-orbit-rev, .pc-marquee, .pc-pulse, .pc-shine { animation: none; }
   .pc-line { stroke-dashoffset: 0; animation: none; }
+}
+
+/* Tipografías del manual: Nunito en títulos; Calibri (o Carlito, su equivalente web) en el texto. */
+html[data-brand='salvus'] {
+  --font-display: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-sans: Calibri, 'Carlito', system-ui, sans-serif;
 }

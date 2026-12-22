@@ -6,14 +6,14 @@ export const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17] // inicio de cada bl
 
 /** Color por línea de negocio, para que Sara distinga cada cita de un vistazo. */
 export const SERVICE_COLORS = {
-  'Chequeos de bienestar': '#5630A8',
+  'Chequeos de bienestar': '#0D6C75',
   'Rutinas y acompañamiento': '#E0A030',
-  'Cuidado en casa': '#1FA37A',
+  'Cuidado en casa': '#6E8B1F',
   'Bienestar y estética': '#E4568A',
   'Guardería en casa': '#2F7FD6',
   'No estoy seguro': '#6B7280',
 }
-export const colorForService = (service) => SERVICE_COLORS[service] ?? '#A98AEF'
+export const colorForService = (service) => SERVICE_COLORS[service] ?? '#7BD6D9'
 
 export const SERVICE_OPTIONS = ['Chequeos de bienestar', 'Rutinas y acompañamiento', 'Cuidado en casa', 'Guardería en casa', 'Bienestar y estética', 'No estoy seguro']
 
