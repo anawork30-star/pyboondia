@@ -114,14 +114,14 @@ function Hero({ onMessage, onBook }) {
           </a>
         </div>
 
-        <div style={{ '--d': '540ms' }} className="pc-rise order-1 rounded-[1.75rem] bg-[#D4FDFF] p-6 text-[#042E3A] shadow-[0_30px_60px_-20px_rgb(4_46_58/0.6)] sm:order-2 lg:col-start-3">
-          <p aria-hidden="true" className="hidden font-display text-3xl font-semibold italic leading-[1.05] tracking-[-0.02em] text-[#042E3A] lg:block">Nosotros cuidamos la suya.</p>
-          <div className="flex flex-wrap gap-3 lg:mt-5">
-            <button type="button" onClick={onBook} className={BUTTON}>
+        <div style={{ '--d': '540ms' }} className="pc-rise order-1 self-center sm:order-2 lg:col-start-3 lg:self-end">
+          <p aria-hidden="true" className="mb-4 hidden font-display text-3xl font-semibold italic leading-[1.05] tracking-[-0.02em] text-[#042E3A] lg:block">Nosotros cuidamos la suya.</p>
+          <div className="flex justify-center gap-2.5 lg:justify-start">
+            <button type="button" onClick={onBook} className={`${BUTTON} whitespace-nowrap !px-5`}>
               Reservar una cita
               <ArrowUpRight size={18} aria-hidden="true" />
             </button>
-            <button type="button" onClick={onMessage} className="rounded-full px-5 py-4 text-sm font-semibold text-[#042E3A] ring-2 ring-[#042E3A]/50 transition-colors hover:bg-[#FFFFFF]">
+            <button type="button" onClick={onMessage} className="whitespace-nowrap rounded-full px-4 py-4 text-sm font-bold text-[#042E3A] ring-2 ring-[#042E3A]/50 transition-colors hover:bg-[#FFFFFF]">
               Hablar con Sara
             </button>
           </div>
