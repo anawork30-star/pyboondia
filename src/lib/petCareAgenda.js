@@ -10,11 +10,12 @@ export const SERVICE_COLORS = {
   'Rutinas y acompañamiento': '#E0A030',
   'Cuidado en casa': '#1FA37A',
   'Bienestar y estética': '#E4568A',
+  'Guardería en casa': '#2F7FD6',
   'No estoy seguro': '#6B7280',
 }
 export const colorForService = (service) => SERVICE_COLORS[service] ?? '#A98AEF'
 
-export const SERVICE_OPTIONS = ['Chequeos de bienestar', 'Rutinas y acompañamiento', 'Cuidado en casa', 'Bienestar y estética', 'No estoy seguro']
+export const SERVICE_OPTIONS = ['Chequeos de bienestar', 'Rutinas y acompañamiento', 'Cuidado en casa', 'Guardería en casa', 'Bienestar y estética', 'No estoy seguro']
 
 const MESSAGES = {
   SLOT_BUSY: 'Ese horario ya no está disponible. Elige otro, por favor.',
@@ -137,6 +138,12 @@ export async function confirmRequest(id) {
   if (error) throw error
 }
 
+export async function deleteRequest(id) {
+  const supabase = await client()
+  const { error } = await supabase.from('pet_care_requests').delete().eq('id', id)
+  if (error) throw error
+}
+
 export async function setRequestStatus(id, status) {
   const supabase = await client()
   const { error } = await supabase.from('pet_care_requests').update({ status }).eq('id', id)
@@ -176,4 +183,18 @@ export function buildWhatsAppUrl({ name, phone, service, message }) {
     `Mi pregunta: ${message}`,
   ].join('\n')
   return `https://wa.me/${PETCARE_WHATSAPP}?text=${encodeURIComponent(text)}`
+}
+
+/** Separa "correo · teléfono" guardado al enviar el formulario. */
+export function splitContact(contact = '') {
+  const [email = '', phone = ''] = String(contact).split(' · ')
+  return { email: email.trim(), phone: phone.trim() }
+}
+
+/** Enlace de WhatsApp para responderle a la persona que escribió (número colombiano si son 10 dígitos). */
+export function buildClientWhatsAppUrl(phone, text) {
+  let digits = String(phone ?? '').replace(/\D/g, '')
+  if (digits.length === 10) digits = `57${digits}`
+  if (digits.length < 7) return ''
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`
 }
