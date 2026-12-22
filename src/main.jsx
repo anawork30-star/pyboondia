@@ -17,6 +17,7 @@ const PAGES = {
   login: lazy(() => import('./pages/Login.jsx')),
   planes: lazy(() => import('./pages/PlanesComerciales.jsx')),
   tareas: lazy(() => import('./pages/Tareas.jsx')),
+  'pet-care': lazy(() => import('./pages/PetCare.jsx')),
 }
 
 const page = document.body.dataset.page in PAGES ? document.body.dataset.page : 'home'
@@ -29,6 +30,6 @@ createRoot(document.getElementById('root')).render(
       <Page doc={page} />
     </Suspense>
     {/* El asistente no se muestra en el área privada */}
-    {!['login', 'planes', 'tareas'].includes(page) && <ChatWidget onHome={page === 'home'} />}
+    {!['login', 'planes', 'tareas', 'pet-care'].includes(page) && <ChatWidget onHome={page === 'home'} />}
   </StrictMode>,
 )

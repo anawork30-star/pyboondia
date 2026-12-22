@@ -10,9 +10,10 @@ const PAGES = {
   login: 'login/index.html',
   planes: 'planes-comerciales/index.html',
   tareas: 'tareas/index.html',
+  petCare: 'pet-care/index.html',
   notFound: '404.html',
 }
-const SITEMAP_PATHS = ['/', '/privacidad/', '/terminos/']
+const SITEMAP_PATHS = ['/', '/privacidad/', '/terminos/', '/pet-care/']
 
 /** Inyecta la URL del sitio en el HTML y genera sitemap.xml y robots.txt en el build. */
 function siteMeta(siteUrl) {
