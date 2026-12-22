@@ -3,13 +3,6 @@
 
 export const INSTAGRAM = { handle: '@salvus_vet', url: 'https://www.instagram.com/salvus_vet/' }
 
-// Piezas del módulo de Instagram. Para mostrar una publicación real, pon su enlace en `url`.
-export const INSTAGRAM_POSTS = [
-  { kind: 'Enfermería', title: 'Tu mascota, tranquila en su territorio', caption: 'Enfermería veterinaria a domicilio', tone: 'linear-gradient(160deg,#0D6C75,#042E3A)', url: '' },
-  { kind: 'Guardería', title: '¿Viajas? Tu compañero se queda con alguien que lo ama', caption: 'Guardería en casa, con rutina', tone: 'linear-gradient(160deg,#7BD6D9,#0D6C75)', url: '' },
-  { kind: 'Consejo', title: '¿Tu mascota anda diferente?', caption: 'Señales de alerta que no conviene pasar por alto', tone: 'linear-gradient(160deg,#17808A,#042E3A)', url: '' },
-]
-
 export const PET_CARE = {
   name: 'SALVUS',
   owner: 'Sara Hoyos',

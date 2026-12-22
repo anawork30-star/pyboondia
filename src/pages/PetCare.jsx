@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, CalendarHeart, HeartPulse, House, PawPrint, Sparkles } from 'lucide-react'
 import Reveal from '../components/Reveal'
-import { PET_CARE, INSTAGRAM, INSTAGRAM_POSTS } from '../data/petCare'
+import { PET_CARE, INSTAGRAM } from '../data/petCare'
 import { DrawLine } from '../components/PetCareVisuals.jsx'
 import RequestDialog from '../components/petcare/RequestDialog.jsx'
 import Logo from '../components/petcare/Logo.jsx'
@@ -294,40 +294,21 @@ function InstagramWork() {
   )
 }
 
-/** Celular con el perfil de SALVUS. No es una transmisión en vivo: cada pieza abre Instagram. */
+/** Celular con una captura del perfil de SALVUS (no es en vivo). Al tocarlo se abre Instagram. */
 function InstagramPhone() {
-  const tiles = [...INSTAGRAM_POSTS, ...INSTAGRAM_POSTS]
   return (
-    <div className="mx-auto w-[17.5rem] max-w-full rounded-[2.8rem] bg-[#042E3A] p-2.5 shadow-[0_40px_70px_-30px_rgb(4_46_58/0.7)] ring-1 ring-[#042E3A]">
-      <div className="relative overflow-hidden rounded-[2.3rem] bg-[#FFFFFF] pb-5">
-        <div aria-hidden="true" className="mx-auto mt-2 h-5 w-24 rounded-full bg-[#042E3A]" />
-        <p className="mt-3 border-b border-[#042E3A]/10 pb-2 text-center text-sm font-bold">{INSTAGRAM.handle.slice(1)}</p>
-        <div className="flex items-center gap-3 px-4 pt-4">
-          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-[#7BD6D9] ring-2 ring-[#0D6C75] ring-offset-2">
-            <Logo variant="isotipo" className="h-10 w-auto" />
-          </span>
-          <div className="min-w-0 text-left">
-            <p className="text-sm font-bold">Salvus</p>
-            <p className="text-xs leading-snug text-[#042E3A]/70">Enfermería veterinaria a domicilio y guardería en casa.</p>
-          </div>
-        </div>
-        <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="mx-4 mt-3 block rounded-lg bg-[#0D6C75] py-1.5 text-center text-xs font-bold text-[#FFFFFF]">
-          Seguir
-        </a>
-        <ul className="mt-4 grid grid-cols-3 gap-0.5">
-          {tiles.map((post, i) => {
-            const brand = i >= INSTAGRAM_POSTS.length
-            return (
-              <li key={i}>
-                <a href={post.url || INSTAGRAM.url} target="_blank" rel="noopener noreferrer" aria-label={brand ? `Ver ${INSTAGRAM.handle} en Instagram` : post.title} className="grid aspect-square place-items-center overflow-hidden p-2 text-center text-[#FFFFFF]" style={{ background: post.tone }}>
-                  {brand ? <Logo variant="isotipo" className="h-10 w-auto opacity-90 brightness-0 invert" /> : <span className="font-display text-[11px] font-bold leading-tight">{post.kind}</span>}
-                </a>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-    </div>
+    <a
+      href={INSTAGRAM.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Abrir ${INSTAGRAM.handle} en Instagram`}
+      className="mx-auto block w-[18.5rem] max-w-full rounded-[2.8rem] bg-[#042E3A] p-2.5 shadow-[0_40px_70px_-30px_rgb(4_46_58/0.7)] transition-transform duration-500 hover:-translate-y-1"
+    >
+      <span className="block overflow-hidden rounded-[2.3rem] bg-[#FFFFFF]">
+        <span aria-hidden="true" className="mx-auto my-2 block h-5 w-24 rounded-full bg-[#042E3A]" />
+        <img src="/images/salvus/instagram.webp" alt="Perfil de Instagram de SALVUS, enfermería veterinaria en casa" width="588" height="1026" loading="lazy" className="block h-auto w-full" />
+      </span>
+    </a>
   )
 }
 
