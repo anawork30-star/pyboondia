@@ -122,7 +122,7 @@ export default function RequestDialog({ mode, onClose }) {
         <form onSubmit={submit} noValidate className="p-6 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8]">AIDU PET CARE</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8]">SALVUS</p>
               <h2 id={`${uid}-title`} className="mt-2 font-display text-3xl font-medium tracking-[-0.02em]">
                 {title}
               </h2>
@@ -253,7 +253,7 @@ export default function RequestDialog({ mode, onClose }) {
           <label className="mt-5 flex items-start gap-3 text-sm leading-relaxed text-[#272235]/75">
             <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[#5630A8]" checked={form.consent} onChange={(e) => set('consent', e.target.checked)} />
             <span>
-              Autorizo que AIDU PET CARE use mis datos para responder esta solicitud, según su política de privacidad.
+              Autorizo que SALVUS use mis datos para responder esta solicitud, según su política de privacidad.
             </span>
           </label>
 

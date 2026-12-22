@@ -8,7 +8,7 @@ import RequestDialog from '../components/petcare/RequestDialog.jsx'
 import CatIcon from '../components/petcare/CatIcon.jsx'
 import './petcare.css'
 
-// Subpágina de marca "AIDU PET CARE". Su identidad es independiente del sitio de la agencia:
+// Subpágina de marca "SALVUS". Su identidad es independiente del sitio de la agencia:
 // paleta violeta propia (clases con los hex de la marca), tipografía editorial y composiciones asimétricas.
 
 const ICONS = { HeartPulse, CalendarHeart, House, Sparkles }
@@ -52,7 +52,7 @@ function Header() {
       >
         <a href="/pet-care/" className="flex items-center gap-2.5 font-display text-base font-semibold text-[#5630A8]" aria-label={PET_CARE.name}>
           <CatIcon className="h-9 w-9" />
-          <span className="tracking-tight">AIDU PET CARE</span>
+          <span className="tracking-tight">SALVUS</span>
         </a>
         <div className="flex items-center gap-2 sm:gap-4">
           <a href="#servicios" className="hidden text-sm font-medium text-[#272235]/70 transition-colors hover:text-[#5630A8] sm:inline">
@@ -103,7 +103,7 @@ function Hero({ onMessage }) {
 
         {/* Composición animada. Cuando tengas fotos, reemplaza OrbitArt por una <img> dentro de este bloque. */}
         <div className="pc-rise relative mx-auto w-full max-w-md lg:max-w-none" style={{ '--d': '250ms' }}>
-          <OrbitArt label="Composición de marca AIDU PET CARE (reemplazar por fotografía de mascota)" />
+          <OrbitArt label="Composición de marca SALVUS (reemplazar por fotografía de mascota)" />
 
           <div className="pc-float absolute -left-2 top-8 flex items-center gap-3 rounded-2xl bg-[#FFFAF8] px-4 py-3 shadow-[0_18px_40px_-18px_rgb(86_48_168/0.45)] ring-1 ring-[#5630A8]/10 sm:-left-10">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-[#D9C8FA] text-[#5630A8]">
@@ -265,16 +265,32 @@ function Cta({ onMessage }) {
   )
 }
 
+const INSTAGRAM_URL = 'https://www.instagram.com/salvus_vet/'
+
 function Footer() {
   return (
-    <footer className="border-t border-[#5630A8]/10 bg-[#FFFAF8] px-5 py-10 sm:px-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-[#272235]/65 sm:flex-row">
-        <p>
-          <span className="font-display font-semibold text-[#5630A8]">{PET_CARE.name}</span> · Responsable: {PET_CARE.owner}
-        </p>
-        <p className="flex items-center gap-2">
-          Parte del ecosistema <a href="/" className="font-semibold text-[#5630A8] hover:underline">AIDU</a>
-        </p>
+    <footer id="informacion" className="border-t border-[#5630A8]/10 bg-[#FFFAF8] px-5 py-12 sm:px-8">
+      <div className="mx-auto grid max-w-6xl gap-8 text-sm text-[#272235]/70 sm:grid-cols-3">
+        <div>
+          <p className="font-display text-lg font-semibold text-[#5630A8]">{PET_CARE.name}</p>
+          <p className="mt-2 max-w-xs">Enfermería veterinaria a domicilio, asistencia a médicos veterinarios y guardería en casa.</p>
+        </div>
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8]">Información</p>
+          <ul className="mt-3 space-y-2">
+            <li>Responsable: {PET_CARE.owner}</li>
+            <li>
+              Instagram:{' '}
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#5630A8] underline-offset-4 hover:underline">
+                @salvus_vet
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8]">Agenda</p>
+          <p className="mt-3">Pide tu cita o escribe a {PET_CARE.owner} desde la página.</p>
+        </div>
       </div>
     </footer>
   )

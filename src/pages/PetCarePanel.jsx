@@ -100,7 +100,7 @@ export default function PetCarePanel() {
       <Shell email={email} onLogout={logout} leaving={leaving}>
         <div className="max-w-md rounded-[2rem] bg-white p-8 ring-1 ring-[#272235]/10">
           <h1 className="font-display text-3xl font-medium">Sin acceso a la agenda</h1>
-          <p className="mt-3 text-[#272235]/70">Tu usuario no está habilitado para gestionar la agenda de AIDU PET CARE.</p>
+          <p className="mt-3 text-[#272235]/70">Tu usuario no está habilitado para gestionar la agenda de SALVUS.</p>
         </div>
       </Shell>
     )
@@ -315,7 +315,7 @@ function Shell({ email, onLogout, leaving, children }) {
             <span className="grid h-9 w-9 place-items-center rounded-full bg-[#5630A8] text-[#FFFAF8]">
               <ShieldCheck size={17} aria-hidden="true" />
             </span>
-            AIDU PET CARE
+            SALVUS
           </div>
           <div className="flex items-center gap-3">
             {email && <span className="hidden text-sm text-[#272235]/55 sm:inline">{email.split('@')[0]}</span>}

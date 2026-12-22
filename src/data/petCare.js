@@ -1,8 +1,8 @@
-// Contenido de AIDU PET CARE. Los textos de servicios son un BORRADOR para que Sara los revise
+// Contenido de SALVUS. Los textos de servicios son un BORRADOR para que Sara los revise
 // y ajuste: no reflejan precios, plazos ni servicios confirmados.
 
 export const PET_CARE = {
-  name: 'AIDU PET CARE',
+  name: 'SALVUS',
   owner: 'Sara Hoyos',
   concept: 'Mucho más que cuidado. Bienestar para quienes nos dan amor incondicional.',
   eyebrow: 'Bienestar animal · Marca AIDU',

@@ -1,5 +1,5 @@
-/** Icono original de gatito negro (dibujado para AIDU PET CARE, no es una fotografía). */
-export default function CatIcon({ className = 'h-9 w-9', title = 'AIDU PET CARE' }) {
+/** Icono original de gatito negro (dibujado para SALVUS, no es una fotografía). */
+export default function CatIcon({ className = 'h-9 w-9', title = 'SALVUS' }) {
   return (
     <svg viewBox="0 0 64 64" className={className} role="img" aria-label={title}>
       <title>{title}</title>
