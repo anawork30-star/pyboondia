@@ -21,6 +21,7 @@
     "autoprefixer": "^10.6.2",
     "firebase": "^13.1.0",
     "gh-pages": "^6.3.0",
+    "leaflet": "^1.9.4",
     "lucide-react": "^1.63.0",
     "postcss": "^8.5.32",
     "react": "^19.3.1",

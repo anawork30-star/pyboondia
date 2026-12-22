@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUpRight, CalendarDays, CheckCircle2, LoaderCircle, MessageCircleHeart, X } from 'lucide-react'
+import { MEDELLIN_BARRIOS } from '../../data/medellin.js'
 import {
   HOURS,
   SERVICE_OPTIONS,
@@ -28,7 +29,7 @@ export default function RequestDialog({ mode, onClose }) {
   const [loadError, setLoadError] = useState('')
   const [day, setDay] = useState(days[0])
   const [hour, setHour] = useState(null)
-  const [form, setForm] = useState({ name: '', contact: '', pet: '', service: '', message: '', consent: false })
+  const [form, setForm] = useState({ name: '', contact: '', pet: '', service: '', address: '', barrio: '', message: '', consent: false })
   const [status, setStatus] = useState('idle') // idle | sending | done
   const [error, setError] = useState('')
   const [now] = useState(() => new Date())
@@ -64,6 +65,7 @@ export default function RequestDialog({ mode, onClose }) {
     if (form.contact.trim().length < 5) return setError('Déjanos un correo o un teléfono para responderte.')
     if (!form.consent) return setError('Marca la autorización para tratar tus datos.')
     if (isCita && !hour && hour !== 0) return setError('Elige un horario libre.')
+    if (isCita && form.address.trim().length < 5) return setError('Escribe la dirección donde será la cita (calle, carrera, número y barrio).')
     if (!isCita && form.message.trim().length < 5) return setError('Cuéntale a Sara en qué te podemos ayudar.')
 
     setStatus('sending')
@@ -75,6 +77,8 @@ export default function RequestDialog({ mode, onClose }) {
         contact: form.contact.trim(),
         pet: form.pet.trim(),
         service: form.service,
+        address: form.address.trim(),
+        barrio: form.barrio,
         message: form.message.trim(),
         consent: form.consent,
         start: range?.start,
@@ -231,6 +235,30 @@ export default function RequestDialog({ mode, onClose }) {
                   {SERVICE_OPTIONS.map((s) => (
                     <option key={s} value={s}>
                       {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          )}
+
+          {isCita && (
+            <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_12rem]">
+              <div>
+                <label htmlFor={`${uid}-address`} className={LABEL}>
+                  Dirección de la cita
+                </label>
+                <input id={`${uid}-address`} className={INPUT} maxLength={200} autoComplete="street-address" placeholder="Calle o carrera, número, apto" value={form.address} onChange={(e) => set('address', e.target.value)} />
+              </div>
+              <div>
+                <label htmlFor={`${uid}-barrio`} className={LABEL}>
+                  Barrio
+                </label>
+                <select id={`${uid}-barrio`} className={INPUT} value={form.barrio} onChange={(e) => set('barrio', e.target.value)}>
+                  <option value="">Elige un barrio</option>
+                  {MEDELLIN_BARRIOS.map((b) => (
+                    <option key={b.name} value={b.name}>
+                      {b.name}
                     </option>
                   ))}
                 </select>

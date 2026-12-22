@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, CalendarHeart, HeartPulse, House, PawPrint, Sparkles } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import { PET_CARE, INSTAGRAM, INSTAGRAM_POSTS } from '../data/petCare'
-import { DrawLine, OrbitArt, PawTrail } from '../components/PetCareVisuals.jsx'
+import { DrawLine, PawTrail } from '../components/PetCareVisuals.jsx'
 import RequestDialog from '../components/petcare/RequestDialog.jsx'
 import CatIcon from '../components/petcare/CatIcon.jsx'
 import './petcare.css'
@@ -33,6 +33,7 @@ export default function PetCare() {
         <Marquee />
         <Concept />
         <Process />
+        <PhotoBand />
         <Services onBook={() => open('cita')} />
         <InstagramWork />
         <Cta onMessage={() => open('mensaje')} />
@@ -102,7 +103,10 @@ function Hero({ onMessage }) {
 
         {/* Composición animada. Cuando tengas fotos, reemplaza OrbitArt por una <img> dentro de este bloque. */}
         <div className="pc-rise relative mx-auto w-full max-w-md lg:max-w-none" style={{ '--d': '250ms' }}>
-          <OrbitArt label="Composición de marca SALVUS (reemplazar por fotografía de mascota)" />
+          <figure className="relative overflow-hidden rounded-[2.25rem] shadow-[0_30px_70px_-30px_rgb(86_48_168/0.7)] ring-1 ring-[#5630A8]/10">
+            <img src="/images/salvus/perro-sofa.webp" alt="Perro feliz sentado en un sofá con cojines morados" width="1080" height="1080" className="aspect-square w-full object-cover" fetchPriority="high" />
+            <figcaption className="absolute bottom-3 right-3 rounded-full bg-[#272235]/70 px-3 py-1 text-[11px] font-medium text-[#FFFAF8] backdrop-blur">Imagen generada con IA</figcaption>
+          </figure>
 
           <div className="pc-float absolute -left-2 top-8 flex items-center gap-3 rounded-2xl bg-[#FFFAF8] px-4 py-3 shadow-[0_18px_40px_-18px_rgb(86_48_168/0.45)] ring-1 ring-[#5630A8]/10 sm:-left-10">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-[#D9C8FA] text-[#5630A8]">
@@ -192,6 +196,28 @@ function Concept() {
             ))}
           </ul>
         </Reveal>
+      </div>
+    </section>
+  )
+}
+
+function PhotoBand() {
+  const items = [
+    { src: '/images/salvus/gato-manta.webp', alt: 'Gato atigrado descansando en una manta morada', title: 'Descanso en casa' },
+    { src: '/images/salvus/veterinaria-domicilio.webp', alt: 'Veterinaria revisando a un perro en casa con su maletín', title: 'Enfermería a domicilio' },
+  ]
+  return (
+    <section aria-label="Así se ve nuestro cuidado" className="bg-[#FFFAF8] px-5 pb-4 sm:px-8">
+      <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
+        {items.map((it, i) => (
+          <figure key={it.src} className="pc-rise group relative overflow-hidden rounded-[2rem] ring-1 ring-[#5630A8]/10" style={{ '--d': `${i * 120}ms` }}>
+            <img src={it.src} alt={it.alt} width="1080" height="1350" loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105 md:aspect-[4/4.2]" />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#272235]/80 to-transparent p-6 text-[#FFFAF8]">
+              <span className="font-display text-2xl font-medium">{it.title}</span>
+              <span className="mt-1 block text-[11px] text-white/70">Imagen generada con IA, ilustrativa</span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   )

@@ -13,6 +13,7 @@ const MESSAGES = {
   CONSENT_REQUIRED: 'Necesitamos tu autorización para tratar tus datos.',
   RATE_LIMITED: 'Ya enviaste varias solicitudes con este contacto. Intenta más tarde.',
   KIND_INVALID: 'No pudimos procesar la solicitud.',
+  ADDRESS_REQUIRED: 'Escribe la dirección donde será la cita.',
   NOT_ADMIN: 'Tu usuario no tiene acceso a la agenda.',
   REQUEST_NOT_FOUND: 'Esa solicitud ya no existe.',
 }
@@ -88,6 +89,8 @@ export async function submitRequest(input) {
     p_ends_at: isCita ? input.end.toISOString() : null,
     p_message: input.message ?? null,
     p_consent: Boolean(input.consent),
+    p_address: isCita ? input.address ?? null : null,
+    p_barrio: isCita ? input.barrio ?? null : null,
   })
   if (error) throw error
   return data
@@ -108,10 +111,10 @@ export async function loadAgenda() {
   const [requests, slots] = await Promise.all([
     supabase
       .from('pet_care_requests')
-      .select('id, kind, name, contact, pet, service, starts_at, ends_at, message, status, created_at')
+      .select('id, kind, name, contact, pet, service, starts_at, ends_at, message, status, created_at, address, barrio')
       .order('created_at', { ascending: false })
       .limit(200),
-    supabase.from('pet_care_slots').select('id, starts_at, ends_at, note').gte('ends_at', since).order('starts_at', { ascending: true }),
+    supabase.from('pet_care_slots').select('id, starts_at, ends_at, note, address, barrio').gte('ends_at', since).order('starts_at', { ascending: true }),
   ])
   if (requests.error) throw requests.error
   if (slots.error) throw slots.error

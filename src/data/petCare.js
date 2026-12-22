@@ -14,7 +14,7 @@ export const PET_CARE = {
   name: 'SALVUS',
   owner: 'Sara Hoyos',
   concept: 'Mucho más que cuidado. Bienestar para quienes nos dan amor incondicional.',
-  eyebrow: 'Bienestar animal · Marca AIDU',
+  eyebrow: 'Bienestar animal · Enfermería en casa',
   services: [
     {
       id: 'chequeo',

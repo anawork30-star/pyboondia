@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Ban, CalendarDays, Check, CheckCheck, Inbox, LoaderCircle, LogOut, MessageSquareText, PawPrint, ShieldCheck, Trash2, X } from 'lucide-react'
+import { Ban, CalendarDays, Check, CheckCheck, Inbox, LoaderCircle, LogOut, MapPin, MessageSquareText, ShieldCheck, X } from 'lucide-react'
 import { toLogin, usePortalSession } from '../lib/portalSession.js'
 import {
   addDaysLocal,
@@ -15,6 +15,8 @@ import {
   startOfDay,
 } from '../lib/petCareAgenda.js'
 import { PET_CARE } from '../data/petCare'
+import PanelCalendar from '../components/petcare/PanelCalendar.jsx'
+import CitasMap from '../components/petcare/CitasMap.jsx'
 import './petcare.css'
 
 const PANEL_PATH = '/pet-care/panel/'
@@ -81,6 +83,15 @@ export default function PetCarePanel() {
   }
 
   const pending = data.requests.filter((r) => r.status === 'pendiente')
+  const mapItems = useMemo(
+    () => [
+      ...data.slots.filter((x) => x.barrio).map((x) => ({ id: `s-${x.id}`, name: x.note ?? 'Cita', starts_at: x.starts_at, address: x.address, barrio: x.barrio, status: 'confirmada' })),
+      ...data.requests
+        .filter((r) => r.kind === 'cita' && r.status === 'pendiente' && r.barrio && r.starts_at)
+        .map((r) => ({ id: `r-${r.id}`, name: r.name, pet: r.pet, starts_at: r.starts_at, address: r.address, barrio: r.barrio, status: 'pendiente' })),
+    ],
+    [data],
+  )
   const upcoming = useMemo(() => {
     const now = new Date()
     return data.slots.filter((s) => new Date(s.ends_at) > now)
@@ -122,7 +133,8 @@ export default function PetCarePanel() {
       <div role="tablist" aria-label="Secciones" className="mt-8 inline-flex rounded-full bg-white p-1 shadow-sm ring-1 ring-[#272235]/10">
         {[
           { id: 'solicitudes', label: `Solicitudes${pending.length ? ` (${pending.length})` : ''}`, icon: Inbox },
-          { id: 'agenda', label: 'Agenda', icon: CalendarDays },
+          { id: 'agenda', label: 'Calendario', icon: CalendarDays },
+          { id: 'mapa', label: 'Mapa', icon: MapPin },
           { id: 'bloquear', label: 'Bloquear horario', icon: Ban },
         ].map(({ id, label, icon: Icon }) => (
           <button
@@ -192,33 +204,16 @@ export default function PetCarePanel() {
         )}
 
         {tab === 'agenda' && (
-          <ul className="space-y-3">
-            {upcoming.length === 0 && <Empty text="No tienes bloques próximos. Las citas confirmadas y los horarios que bloquees aparecen aquí." />}
-            {upcoming.map((s) => (
-              <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] bg-white p-4 ring-1 ring-[#272235]/5 sm:p-5">
-                <div className="flex items-center gap-4">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#5630A8] text-[#FFFAF8]">
-                    <PawPrint size={20} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="font-semibold capitalize">{formatDay(new Date(s.starts_at))}</p>
-                    <p className="text-sm text-[#272235]/65">
-                      {formatTime(new Date(s.starts_at))} – {formatTime(new Date(s.ends_at))}
-                      {s.note && <span className="text-[#5630A8]"> · {s.note}</span>}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  disabled={busyId === s.id}
-                  onClick={() => act(s.id, () => deleteBlock(s.id), 'Horario liberado.')}
-                  className={`${BTN} bg-[#272235]/5 text-[#272235]/70 hover:bg-[#FFE1D9] hover:text-[#a52a12]`}
-                >
-                  <Trash2 size={15} aria-hidden="true" /> Liberar
-                </button>
-              </li>
-            ))}
-          </ul>
+          <PanelCalendar slots={data.slots} busyId={busyId} onDelete={(id) => act(id, () => deleteBlock(id), 'Horario liberado.')} />
+        )}
+
+        {tab === 'mapa' && (
+          <div className="space-y-4">
+            <CitasMap items={mapItems} />
+            <p className="text-sm text-[#272235]/60">
+              Morado oscuro: citas confirmadas. Morado claro: solicitudes por confirmar. Los puntos se ubican por barrio.
+            </p>
+          </div>
         )}
 
         {tab === 'bloquear' && <BlockForm onCreated={refresh} setToast={setToast} />}
