@@ -347,6 +347,7 @@ function Footer() {
           <p className="mt-3">Pide tu cita o escribe a {PET_CARE.owner} desde la página.</p>
         </div>
       </div>
+      <p className="mx-auto mt-8 max-w-6xl text-center text-[11px] text-[#272235]/40">Versión {typeof document !== 'undefined' ? document.querySelector('meta[name="salvus-build"]')?.content || 'local' : ''}</p>
     </footer>
   )
 }
