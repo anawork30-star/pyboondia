@@ -70,7 +70,7 @@ function Header() {
 
 function Hero({ onMessage, onBook }) {
   return (
-    <section className="relative isolate flex flex-col overflow-hidden bg-[#7BD6D9] pt-28 text-[#042E3A] lg:h-[max(100svh,45rem)] lg:pt-32">
+    <section className="relative isolate flex flex-col overflow-hidden bg-[#7BD6D9] pt-28 text-[#042E3A] sm:pt-32 xl:h-[max(100svh,48rem)]">
       {/* Patrón ilustrado del manual de marca */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[url('/images/salvus/patron.webp')] bg-[length:560px] opacity-40" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_45%,#7BD6D9_35%,transparent)]" />
@@ -82,27 +82,29 @@ function Hero({ onMessage, onBook }) {
         <h1 style={{ '--d': '120ms' }} className="pc-rise mt-5 font-display text-[clamp(2.9rem,8.6vw,8.25rem)] font-extrabold leading-[0.93] tracking-[-0.045em]">
           <span className="block lg:whitespace-nowrap">Ellos hacen tu vida</span>
           <span className="block">más bonita.</span>
-          <span className="mt-4 block text-[clamp(1.5rem,2.6vw,2.4rem)] font-medium italic leading-tight tracking-[-0.02em] text-[#042E3A] lg:sr-only">
+          <span className="mt-4 block text-[clamp(1.5rem,2.6vw,2.4rem)] font-medium italic leading-tight tracking-[-0.02em] text-[#042E3A] xl:sr-only">
             Nosotros cuidamos la suya.
           </span>
         </h1>
       </div>
 
-      {/* Perrito recortado (misma foto del proyecto, sin fondo) montado sobre el título */}
-      <div className="relative z-10 mx-auto mt-4 flex min-h-0 justify-center lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-[min(58%,35rem)]">
+      {/* Foto sin fondo montada sobre el título: en escritorio va entre las dos columnas */}
+      <div className="relative z-10 mx-auto mt-4 flex w-full min-w-0 justify-center px-3 xl:pointer-events-none xl:absolute xl:inset-x-0 xl:bottom-0 xl:mt-0 xl:h-[min(48%,27rem)] xl:px-0">
         <img
-          src="/images/salvus/cachorro-recortado.webp"
-          alt="Cachorro dorado sentado, sonriendo"
-          width="455"
-          height="865"
+          src="/images/salvus/trio.webp"
+          srcSet="/images/salvus/trio-720.webp 720w, /images/salvus/trio.webp 1291w"
+          sizes="(min-width: 1280px) 35rem, (min-width: 640px) 36rem, 100vw"
+          alt="Un perro dorado sentado entre un gato atigrado y un gatito negro"
+          width="1291"
+          height="921"
           fetchPriority="high"
           style={{ '--d': '260ms' }}
-          className="pc-rise h-[24rem] w-auto drop-shadow-[0_30px_40px_rgb(4_46_58/0.45)] sm:h-[30rem] lg:h-full"
+          className="pc-rise h-auto w-full max-w-[36rem] drop-shadow-[0_24px_30px_rgb(4_46_58/0.35)] xl:h-full xl:max-w-[33rem] xl:object-contain xl:object-bottom"
         />
       </div>
 
-      <div className="relative z-20 mx-auto grid w-full max-w-7xl gap-4 px-5 pb-10 sm:grid-cols-2 sm:px-8 lg:mt-auto lg:grid-cols-[20rem_1fr_22rem] lg:items-end lg:pb-12">
-        <div style={{ '--d': '420ms' }} className="pc-rise order-2 rounded-[1.75rem] bg-[#FFFFFF] p-6 text-[#042E3A] shadow-[0_30px_60px_-20px_rgb(4_46_58/0.6)] sm:order-1">
+      <div className="relative z-20 mx-auto grid w-full max-w-7xl gap-6 px-5 pb-10 sm:px-8 xl:mt-auto xl:grid-cols-[17rem_1fr_22rem] xl:items-end xl:gap-4 xl:pb-8">
+        <div style={{ '--d': '420ms' }} className="pc-rise order-2 mx-auto w-full max-w-md rounded-[1.75rem] bg-[#FFFFFF] p-6 text-[#042E3A] shadow-[0_30px_60px_-20px_rgb(4_46_58/0.6)] xl:order-1">
           <p className="font-display text-xl font-semibold leading-tight">Bienestar, acompañamiento y cuidado para quienes hacen parte de nuestra familia.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {['Enfermería a domicilio', 'Guardería en casa'].map((t) => (
@@ -114,9 +116,9 @@ function Hero({ onMessage, onBook }) {
           </a>
         </div>
 
-        <div style={{ '--d': '540ms' }} className="pc-rise order-1 self-center sm:order-2 lg:col-start-3 lg:self-end">
-          <p aria-hidden="true" className="mb-4 hidden font-display text-3xl font-semibold italic leading-[1.05] tracking-[-0.02em] text-[#042E3A] lg:block">Nosotros cuidamos la suya.</p>
-          <div className="flex justify-center gap-2.5 lg:justify-start">
+        <div style={{ '--d': '540ms' }} className="pc-rise order-1 mt-3 xl:order-2 xl:col-start-3 xl:mt-0">
+          <p aria-hidden="true" className="mb-4 hidden font-display text-3xl font-semibold italic leading-[1.05] tracking-[-0.02em] text-[#042E3A] xl:block">Nosotros cuidamos la suya.</p>
+          <div className="flex justify-center gap-2.5 xl:justify-start">
             <button type="button" onClick={onBook} className={`${BUTTON} whitespace-nowrap !px-5`}>
               Reservar una cita
               <ArrowUpRight size={18} aria-hidden="true" />
@@ -276,32 +278,56 @@ function Services({ onBook }) {
 function InstagramWork() {
   return (
     <section id="instagram" className="bg-[#FFFFFF] px-5 py-12 sm:px-8 sm:py-16">
-      <div className="mx-auto max-w-6xl">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0D6C75]">Nuestro trabajo</p>
-            <h2 className="mt-3 font-display text-4xl font-medium tracking-[-0.02em] sm:text-5xl">Mira cómo cuidamos en Instagram</h2>
-          </div>
-          <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#0D6C75] px-6 py-3 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#17808A]">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
+        <div className="text-center md:text-left">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0D6C75]">Instagram</p>
+          <h2 className="mt-3 font-display text-4xl font-medium tracking-[-0.02em] sm:text-5xl">Observa nuestro trabajo</h2>
+          <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-[#042E3A]/70 md:mx-0">Visitas, cuidados y consejos para tu compañero en {INSTAGRAM.handle}.</p>
+          <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#0D6C75] px-6 py-3 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#042E3A]">
             Seguir {INSTAGRAM.handle}
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
-        <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {INSTAGRAM_POSTS.map((post, i) => (
-            <li key={post.title} className="pc-rise" style={{ '--d': `${i * 90}ms` }}>
-              <a href={post.url || INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="group relative flex min-h-[15rem] flex-col justify-between overflow-hidden rounded-[1.75rem] p-6 text-[#FFFFFF] shadow-[0_18px_40px_-24px_rgb(4_46_58/0.7)]" style={{ background: post.tone }}>
-                <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 transition-transform duration-700 group-hover:scale-150" aria-hidden="true" />
-                <span className="relative w-fit rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]">{post.kind}</span>
-                <h3 className="relative mt-6 font-display text-2xl font-medium leading-tight">{post.title}</h3>
-                <p className="relative mt-2 text-sm text-white/85">{post.caption}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
-        
+        <InstagramPhone />
       </div>
     </section>
+  )
+}
+
+/** Celular con el perfil de SALVUS. No es una transmisión en vivo: cada pieza abre Instagram. */
+function InstagramPhone() {
+  const tiles = [...INSTAGRAM_POSTS, ...INSTAGRAM_POSTS]
+  return (
+    <div className="mx-auto w-[17.5rem] max-w-full rounded-[2.8rem] bg-[#042E3A] p-2.5 shadow-[0_40px_70px_-30px_rgb(4_46_58/0.7)] ring-1 ring-[#042E3A]">
+      <div className="relative overflow-hidden rounded-[2.3rem] bg-[#FFFFFF] pb-5">
+        <div aria-hidden="true" className="mx-auto mt-2 h-5 w-24 rounded-full bg-[#042E3A]" />
+        <p className="mt-3 border-b border-[#042E3A]/10 pb-2 text-center text-sm font-bold">{INSTAGRAM.handle.slice(1)}</p>
+        <div className="flex items-center gap-3 px-4 pt-4">
+          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-[#7BD6D9] ring-2 ring-[#0D6C75] ring-offset-2">
+            <Logo variant="isotipo" className="h-10 w-auto" />
+          </span>
+          <div className="min-w-0 text-left">
+            <p className="text-sm font-bold">Salvus</p>
+            <p className="text-xs leading-snug text-[#042E3A]/70">Enfermería veterinaria a domicilio y guardería en casa.</p>
+          </div>
+        </div>
+        <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="mx-4 mt-3 block rounded-lg bg-[#0D6C75] py-1.5 text-center text-xs font-bold text-[#FFFFFF]">
+          Seguir
+        </a>
+        <ul className="mt-4 grid grid-cols-3 gap-0.5">
+          {tiles.map((post, i) => {
+            const brand = i >= INSTAGRAM_POSTS.length
+            return (
+              <li key={i}>
+                <a href={post.url || INSTAGRAM.url} target="_blank" rel="noopener noreferrer" aria-label={brand ? `Ver ${INSTAGRAM.handle} en Instagram` : post.title} className="grid aspect-square place-items-center overflow-hidden p-2 text-center text-[#FFFFFF]" style={{ background: post.tone }}>
+                  {brand ? <Logo variant="isotipo" className="h-10 w-auto opacity-90 brightness-0 invert" /> : <span className="font-display text-[11px] font-bold leading-tight">{post.kind}</span>}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
   )
 }
 

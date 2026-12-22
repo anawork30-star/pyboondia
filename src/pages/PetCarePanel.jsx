@@ -34,6 +34,7 @@ const ROUTES = [
 ]
 const GALLERY = [
   { src: '/images/salvus/portada-perrito-corgi.webp', title: 'Portada' },
+  { src: '/images/salvus/trio.webp', title: 'Perro y gatos' },
   { src: '/images/salvus/cachorro-dorado.webp', title: 'Cachorro dorado' },
   { src: '/images/salvus/perro-sofa.webp', title: 'Perro en el sofá' },
   { src: '/images/salvus/gato-manta.webp', title: 'Gato en manta' },
