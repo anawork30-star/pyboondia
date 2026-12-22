@@ -70,57 +70,45 @@ function Header() {
 
 function Hero({ onMessage, onBook }) {
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#EFE7FF] via-[#E4D8FB] to-[#D9C8FA] pb-20 pt-32 sm:pt-36 lg:pb-28">
-      <div aria-hidden="true" className="pc-blob pointer-events-none absolute -left-24 top-1/3 -z-10 h-80 w-80 rounded-full bg-[#FFFAF8]/40 blur-3xl" />
+    <section className="relative isolate flex min-h-[92svh] items-center overflow-hidden bg-[#E4D8FB] pb-16 pt-32 sm:pt-36">
+      {/* Imagen de portada generada con IA (ilustrativa, no son pacientes reales). Ocupa todo el banner. */}
+      <img
+        src="/images/salvus/portada-perrito-corgi.webp"
+        alt="Mujer jugando con un corgi con una pelota sobre fondo lila"
+        width="1344"
+        height="756"
+        fetchPriority="high"
+        className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center]"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#F0E9FF]/95 via-[#F0E9FF]/70 to-[#F0E9FF]/10 md:via-[#F0E9FF]/40" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-[#F0E9FF] to-transparent" />
 
-      <div className="mx-auto max-w-6xl px-5 text-center sm:px-8">
-        <p style={{ '--d': '0ms' }} className="pc-rise inline-flex items-center gap-2 rounded-full bg-[#FFFAF8]/80 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8] shadow-sm ring-1 ring-[#5630A8]/10">
-          <span className="pc-pulse h-1.5 w-1.5 rounded-full bg-[#7952D8]" aria-hidden="true" />
-          {PET_CARE.eyebrow}
-        </p>
-        <h1 className="mx-auto mt-6 max-w-3xl font-display text-[clamp(2.8rem,7vw,5.6rem)] font-medium leading-[0.95] tracking-[-0.03em] text-[#272235]">
-          <span style={{ '--d': '150ms' }} className="pc-rise block">Mucho más que</span>
-          <span style={{ '--d': '300ms' }} className="pc-rise block italic text-[#5630A8]">cuidado.</span>
-        </h1>
-        <p style={{ '--d': '420ms' }} className="pc-rise mx-auto mt-6 max-w-md text-base leading-relaxed text-[#272235]/75">
-          Bienestar para quienes nos dan amor incondicional.
-        </p>
-        <div style={{ '--d': '540ms' }} className="pc-rise mt-8 flex flex-wrap justify-center gap-3">
-          <button type="button" onClick={onBook} className={BUTTON}>
-            Agendar una cita
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </button>
-          <a href="#servicios" className="rounded-full bg-[#272235] px-6 py-4 text-sm font-semibold text-[#FFFAF8] transition-colors hover:bg-[#5630A8]">
-            Ver servicios
-          </a>
-        </div>
-      </div>
-
-      <div className="relative mx-auto mt-14 grid max-w-6xl items-end gap-8 px-5 sm:px-8 md:grid-cols-[1fr_1.2fr]">
-        <div className="pc-rise relative mx-auto flex w-full max-w-sm items-center justify-center md:mx-0" style={{ '--d': '300ms' }}>
-          <div className="pc-float relative aspect-square w-[78%] overflow-hidden rounded-full border-[10px] border-[#FFFAF8] shadow-[0_30px_70px_-30px_rgb(86_48_168/0.7)]">
-            <img src="/images/salvus/cachorro-dorado.webp" alt="Cachorro dorado sonriendo y sentado" width="1024" height="1024" className="h-full w-full object-cover" fetchPriority="high" />
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div className="max-w-xl">
+          <p style={{ '--d': '0ms' }} className="pc-rise inline-flex items-center gap-2 rounded-full bg-[#FFFAF8]/85 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8] shadow-sm ring-1 ring-[#5630A8]/10">
+            <span className="pc-pulse h-1.5 w-1.5 rounded-full bg-[#7952D8]" aria-hidden="true" />
+            {PET_CARE.eyebrow}
+          </p>
+          <h1 className="mt-6 font-display text-[clamp(3rem,7.5vw,6rem)] font-medium leading-[0.92] tracking-[-0.03em] text-[#272235]">
+            <span style={{ '--d': '150ms' }} className="pc-rise block">Mucho más que</span>
+            <span style={{ '--d': '300ms' }} className="pc-rise block italic text-[#5630A8]">cuidado.</span>
+          </h1>
+          <p style={{ '--d': '420ms' }} className="pc-rise mt-6 max-w-md text-lg leading-relaxed text-[#272235]/80">
+            Bienestar para quienes nos dan amor incondicional.
+          </p>
+          <div style={{ '--d': '540ms' }} className="pc-rise mt-9 flex flex-wrap gap-3">
+            <button type="button" onClick={onBook} className={BUTTON}>
+              Agendar una cita
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </button>
+            <a href="#servicios" className="rounded-full bg-[#272235] px-6 py-4 text-sm font-semibold text-[#FFFAF8] transition-colors hover:bg-[#5630A8]">
+              Ver servicios
+            </a>
           </div>
-          <ul className="absolute bottom-2 left-0 space-y-2 text-sm font-semibold text-[#272235]">
-            {['Enfermería a domicilio', 'Guardería en casa', 'Chequeos de bienestar'].map((t) => (
-              <li key={t} className="flex items-center gap-2 rounded-full bg-[#FFFAF8] px-4 py-2 shadow-sm ring-1 ring-[#5630A8]/10">
-                <span className="h-2 w-2 rounded-full bg-[#1FA37A]" aria-hidden="true" />
-                {t}
-              </li>
-            ))}
-          </ul>
+          <button type="button" onClick={onMessage} className="pc-rise mt-6 text-sm font-semibold text-[#5630A8] underline-offset-4 transition-colors hover:text-[#7952D8] hover:underline" style={{ '--d': '640ms' }}>
+            ¿Tienes una pregunta? Hablar con Sara
+          </button>
         </div>
-
-        <figure className="pc-rise relative mx-auto w-full max-w-xl md:mx-0 md:ml-auto" style={{ '--d': '420ms' }}>
-          {/* Imagen de portada generada con IA (ilustrativa, no son pacientes reales). */}
-          <img src="/images/salvus/portada-perrito-corgi.webp" alt="Mujer jugando con un corgi con una pelota sobre fondo lila" width="1344" height="756" className="pc-float-slow block h-auto w-full" fetchPriority="high" />
-        </figure>
-      </div>
-
-      <div className="mx-auto mt-10 flex max-w-6xl justify-center px-5">
-        <button type="button" onClick={onMessage} className="text-sm font-semibold text-[#5630A8] underline-offset-4 transition-colors hover:text-[#7952D8] hover:underline">
-          ¿Tienes una pregunta? Hablar con Sara
-        </button>
       </div>
     </section>
   )
