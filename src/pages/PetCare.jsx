@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, CalendarHeart, HeartPulse, House, PawPrint, Sparkles } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import { PET_CARE, INSTAGRAM, INSTAGRAM_POSTS } from '../data/petCare'
-import { DrawLine, PawTrail } from '../components/PetCareVisuals.jsx'
+import { DrawLine } from '../components/PetCareVisuals.jsx'
 import RequestDialog from '../components/petcare/RequestDialog.jsx'
 import CatIcon from '../components/petcare/CatIcon.jsx'
 import './petcare.css'
@@ -29,7 +29,7 @@ export default function PetCare() {
     <div className="min-h-dvh bg-[#FFFAF8] font-sans text-[#272235] antialiased selection:bg-[#D9C8FA]">
       <Header />
       <main id="contenido">
-        <Hero onMessage={() => open('mensaje')} />
+        <Hero onMessage={() => open('mensaje')} onBook={() => open('cita')} />
         <Marquee />
         <Concept />
         <Process />
@@ -68,55 +68,59 @@ function Header() {
   )
 }
 
-function Hero({ onMessage }) {
+function Hero({ onMessage, onBook }) {
   return (
-    <section className="relative isolate overflow-hidden bg-[#F0E9FF] pb-24 pt-32 sm:pt-40 lg:pb-32">
-      {/* Formas orgánicas que respiran y luz violeta */}
-      <div aria-hidden="true" className="pc-blob pointer-events-none absolute -left-32 top-24 -z-10 h-[30rem] w-[30rem] bg-gradient-to-br from-[#A98AEF]/50 to-[#D9C8FA]/0 blur-2xl" />
-      <div aria-hidden="true" className="pc-blob pointer-events-none absolute -right-24 bottom-0 -z-10 h-[26rem] w-[26rem] bg-gradient-to-tl from-[#7952D8]/35 to-transparent blur-3xl [animation-delay:-7s]" />
+    <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#EFE7FF] via-[#E4D8FB] to-[#D9C8FA] pb-20 pt-32 sm:pt-36 lg:pb-28">
+      <div aria-hidden="true" className="pc-blob pointer-events-none absolute -left-24 top-1/3 -z-10 h-80 w-80 rounded-full bg-[#FFFAF8]/40 blur-3xl" />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
-        <div>
-          <p style={{ '--d': '0ms' }} className="pc-rise inline-flex items-center gap-2 rounded-full bg-[#FFFAF8] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8] shadow-sm ring-1 ring-[#5630A8]/10">
-            <span className="pc-pulse h-1.5 w-1.5 rounded-full bg-[#7952D8]" aria-hidden="true" />
-            {PET_CARE.eyebrow}
-          </p>
-          <h1 className="mt-7 font-display text-[clamp(3.2rem,9vw,7.4rem)] font-medium leading-[0.9] tracking-[-0.035em] text-[#272235]">
-            <span style={{ '--d': '150ms' }} className="pc-rise block">Mucho más</span>
-            <span style={{ '--d': '300ms' }} className="pc-rise block italic text-[#5630A8]">que cuidado.</span>
-          </h1>
-          <p style={{ '--d': '480ms' }} className="pc-rise mt-8 max-w-md text-lg leading-relaxed text-[#272235]/75">
-            Bienestar para quienes nos dan{' '}
-            <span className="bg-gradient-to-r from-[#5630A8] to-[#7952D8] bg-clip-text font-semibold text-transparent">amor incondicional</span>.
-          </p>
-          <div style={{ '--d': '640ms' }} className="pc-rise mt-10 flex flex-wrap items-center gap-4">
-            <a href="#servicios" className={BUTTON}>
-              Conocer servicios
-              <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-            </a>
-            <button type="button" onClick={onMessage} className="rounded-full px-5 py-4 text-sm font-semibold text-[#5630A8] underline-offset-4 transition-colors hover:text-[#7952D8] hover:underline">
-              Hablar con Sara
-            </button>
+      <div className="mx-auto max-w-6xl px-5 text-center sm:px-8">
+        <p style={{ '--d': '0ms' }} className="pc-rise inline-flex items-center gap-2 rounded-full bg-[#FFFAF8]/80 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8] shadow-sm ring-1 ring-[#5630A8]/10">
+          <span className="pc-pulse h-1.5 w-1.5 rounded-full bg-[#7952D8]" aria-hidden="true" />
+          {PET_CARE.eyebrow}
+        </p>
+        <h1 className="mx-auto mt-6 max-w-3xl font-display text-[clamp(2.8rem,7vw,5.6rem)] font-medium leading-[0.95] tracking-[-0.03em] text-[#272235]">
+          <span style={{ '--d': '150ms' }} className="pc-rise block">Mucho más que</span>
+          <span style={{ '--d': '300ms' }} className="pc-rise block italic text-[#5630A8]">cuidado.</span>
+        </h1>
+        <p style={{ '--d': '420ms' }} className="pc-rise mx-auto mt-6 max-w-md text-base leading-relaxed text-[#272235]/75">
+          Bienestar para quienes nos dan amor incondicional.
+        </p>
+        <div style={{ '--d': '540ms' }} className="pc-rise mt-8 flex flex-wrap justify-center gap-3">
+          <button type="button" onClick={onBook} className={BUTTON}>
+            Agendar una cita
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </button>
+          <a href="#servicios" className="rounded-full bg-[#272235] px-6 py-4 text-sm font-semibold text-[#FFFAF8] transition-colors hover:bg-[#5630A8]">
+            Ver servicios
+          </a>
+        </div>
+      </div>
+
+      <div className="relative mx-auto mt-14 grid max-w-6xl items-end gap-8 px-5 sm:px-8 md:grid-cols-[1fr_1.2fr]">
+        <div className="pc-rise relative mx-auto flex w-full max-w-sm items-center justify-center md:mx-0" style={{ '--d': '300ms' }}>
+          <div className="pc-float relative aspect-square w-[78%] overflow-hidden rounded-full border-[10px] border-[#FFFAF8] shadow-[0_30px_70px_-30px_rgb(86_48_168/0.7)]">
+            <img src="/images/salvus/cachorro-dorado.webp" alt="Cachorro dorado sonriendo y sentado" width="1024" height="1024" className="h-full w-full object-cover" fetchPriority="high" />
           </div>
-          <PawTrail className="pc-rise mt-10 hidden h-20 w-56 opacity-80 sm:block" />
+          <ul className="absolute bottom-2 left-0 space-y-2 text-sm font-semibold text-[#272235]">
+            {['Enfermería a domicilio', 'Guardería en casa', 'Chequeos de bienestar'].map((t) => (
+              <li key={t} className="flex items-center gap-2 rounded-full bg-[#FFFAF8] px-4 py-2 shadow-sm ring-1 ring-[#5630A8]/10">
+                <span className="h-2 w-2 rounded-full bg-[#1FA37A]" aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Composición animada. Cuando tengas fotos, reemplaza OrbitArt por una <img> dentro de este bloque. */}
-        <div className="pc-rise relative mx-auto w-full max-w-md lg:max-w-none" style={{ '--d': '250ms' }}>
-          {/* Imagen de portada generada con IA (ilustrativa, no son pacientes reales). Se muestra completa, sin recortes. */}
-          <figure className="pc-float-slow relative overflow-hidden rounded-[2.25rem] shadow-[0_30px_70px_-30px_rgb(86_48_168/0.7)] ring-1 ring-[#5630A8]/10">
-            <img src="/images/salvus/portada-perrito-corgi.webp" alt="Mujer jugando con un corgi con una pelota sobre fondo morado" width="1344" height="756" className="block h-auto w-full" fetchPriority="high" />
-          </figure>
-          <div className="pc-float absolute -left-2 top-8 flex items-center gap-3 rounded-2xl bg-[#FFFAF8] px-4 py-3 shadow-[0_18px_40px_-18px_rgb(86_48_168/0.45)] ring-1 ring-[#5630A8]/10 sm:-left-10">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#D9C8FA] text-[#5630A8]">
-              <HeartPulse size={18} aria-hidden="true" />
-            </span>
-            <span className="text-sm font-semibold">Seguimiento</span>
-          </div>
-          <div className="pc-float-slow absolute -right-2 bottom-16 flex items-center gap-3 rounded-2xl bg-[#5630A8] px-4 py-3 text-[#FFFAF8] shadow-[0_18px_40px_-18px_rgb(86_48_168/0.7)] sm:-right-8">
-            <span className="text-sm font-semibold">Calma y cercanía</span>
-          </div>
-        </div>
+        <figure className="pc-rise relative mx-auto w-full max-w-xl md:mx-0 md:ml-auto" style={{ '--d': '420ms' }}>
+          {/* Imagen de portada generada con IA (ilustrativa, no son pacientes reales). */}
+          <img src="/images/salvus/portada-perrito-corgi.webp" alt="Mujer jugando con un corgi con una pelota sobre fondo lila" width="1344" height="756" className="pc-float-slow block h-auto w-full" fetchPriority="high" />
+        </figure>
+      </div>
+
+      <div className="mx-auto mt-10 flex max-w-6xl justify-center px-5">
+        <button type="button" onClick={onMessage} className="text-sm font-semibold text-[#5630A8] underline-offset-4 transition-colors hover:text-[#7952D8] hover:underline">
+          ¿Tienes una pregunta? Hablar con Sara
+        </button>
       </div>
     </section>
   )
