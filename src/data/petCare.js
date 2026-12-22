@@ -1,6 +1,15 @@
 // Contenido de SALVUS. Los textos de servicios son un BORRADOR para que Sara los revise
 // y ajuste: no reflejan precios, plazos ni servicios confirmados.
 
+export const INSTAGRAM = { handle: '@salvus_vet', url: 'https://www.instagram.com/salvus_vet/' }
+
+// Piezas del módulo de Instagram. Para mostrar una publicación real, pon su enlace en `url`.
+export const INSTAGRAM_POSTS = [
+  { kind: 'Enfermería', title: 'Tu mascota, tranquila en su territorio', caption: 'Enfermería veterinaria a domicilio', tone: 'linear-gradient(160deg,#5630A8,#272235)', url: '' },
+  { kind: 'Guardería', title: '¿Viajas? Tu compañero se queda con alguien que lo ama', caption: 'Guardería en casa, con rutina', tone: 'linear-gradient(160deg,#A98AEF,#5630A8)', url: '' },
+  { kind: 'Consejo', title: '¿Tu mascota anda diferente?', caption: 'Señales de alerta que no conviene pasar por alto', tone: 'linear-gradient(160deg,#7952D8,#272235)', url: '' },
+]
+
 export const PET_CARE = {
   name: 'SALVUS',
   owner: 'Sara Hoyos',

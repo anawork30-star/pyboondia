@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, CalendarHeart, HeartPulse, House, PawPrint, Sparkles } from 'lucide-react'
 import Reveal from '../components/Reveal'
-import Logo from '../components/Logo'
-import { PET_CARE } from '../data/petCare'
+import { PET_CARE, INSTAGRAM, INSTAGRAM_POSTS } from '../data/petCare'
 import { DrawLine, OrbitArt, PawTrail } from '../components/PetCareVisuals.jsx'
 import RequestDialog from '../components/petcare/RequestDialog.jsx'
 import CatIcon from '../components/petcare/CatIcon.jsx'
@@ -35,6 +34,7 @@ export default function PetCare() {
         <Concept />
         <Process />
         <Services onBook={() => open('cita')} />
+        <InstagramWork />
         <Cta onMessage={() => open('mensaje')} />
       </main>
       <Footer />
@@ -58,9 +58,8 @@ function Header() {
           <a href="#servicios" className="hidden text-sm font-medium text-[#272235]/70 transition-colors hover:text-[#5630A8] sm:inline">
             Servicios
           </a>
-          <a href="/" className="flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-[#272235]/60 transition-colors hover:text-[#5630A8]">
-            Una marca de
-            <Logo label={false} className="h-4 w-auto" />
+          <a href="/pet-care/panel/" className="rounded-full bg-[#5630A8] px-4 py-2 text-sm font-semibold text-[#FFFAF8] transition-colors hover:bg-[#7952D8]">
+            Ingresar
           </a>
         </div>
       </nav>
@@ -236,6 +235,38 @@ function Services({ onBook }) {
             )
           })}
         </ul>
+      </div>
+    </section>
+  )
+}
+
+function InstagramWork() {
+  return (
+    <section id="instagram" className="bg-[#FFFAF8] px-5 py-20 sm:px-8 sm:py-28">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8]">Nuestro trabajo</p>
+            <h2 className="mt-3 font-display text-4xl font-medium tracking-[-0.02em] sm:text-5xl">Mira cómo cuidamos en Instagram</h2>
+          </div>
+          <a href={INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#5630A8] px-6 py-3 text-sm font-semibold text-[#FFFAF8] transition-colors hover:bg-[#7952D8]">
+            Seguir {INSTAGRAM.handle}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+        <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
+          {INSTAGRAM_POSTS.map((post, i) => (
+            <li key={post.title} className="pc-rise" style={{ '--d': `${i * 90}ms` }}>
+              <a href={post.url || INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="group relative flex aspect-square flex-col justify-end overflow-hidden rounded-[1.75rem] p-5 text-[#FFFAF8] shadow-[0_18px_40px_-24px_rgb(86_48_168/0.7)] sm:p-7" style={{ background: post.tone }}>
+                <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 transition-transform duration-700 group-hover:scale-150" aria-hidden="true" />
+                <span className="absolute left-5 top-5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]">{post.kind}</span>
+                <h3 className="relative font-display text-xl font-medium leading-tight sm:text-2xl">{post.title}</h3>
+                <p className="relative mt-2 text-sm text-white/80">{post.caption}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-[#272235]/55">Las piezas de esta sección son ejemplos del estilo de la marca. Las fotos reales de Sara se reemplazan en el archivo de datos.</p>
       </div>
     </section>
   )

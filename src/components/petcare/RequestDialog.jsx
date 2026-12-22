@@ -82,7 +82,9 @@ export default function RequestDialog({ mode, onClose }) {
       })
       setStatus('done')
     } catch (err) {
-      setError(friendlyError(err))
+      console.error('[SALVUS agenda]', err)
+      const detail = err?.message ? ` Detalle: ${String(err.message).slice(0, 160)}` : ''
+      setError(friendlyError(err) + detail)
       setStatus('idle')
       if (String(err?.message).includes('SLOT_BUSY')) setBusy(await fetchBusy(days[0], new Date(days[6].getTime() + 86400000)).catch(() => busy))
     }
