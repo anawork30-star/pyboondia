@@ -2,9 +2,10 @@ import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react'
 import Logo from './Logo'
 import { BRAND, CONTACT, LEGAL_LINKS, NAV, SOCIALS } from '../config/brand'
 import { SERVICES } from '../data/services'
+import { HOME_PATH } from '../lib/auth.js'
 
 export default function Footer({ onHome = true }) {
-  const base = onHome ? '' : '/'
+  const base = onHome ? '' : HOME_PATH
   const year = new Date().getFullYear()
   return (
     <footer className="grain bg-ink text-paper">

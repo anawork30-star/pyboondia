@@ -51,7 +51,7 @@ function Header() {
         aria-label="Principal"
         className="mx-auto flex max-w-6xl items-center justify-between rounded-full bg-[#FFFFFF]/80 px-4 py-2.5 shadow-[0_12px_40px_-18px_rgb(4_46_58/0.4)] ring-1 ring-[#0D6C75]/10 backdrop-blur-xl sm:px-6"
       >
-        <a href="/pet-care/" className="flex items-center gap-2.5 font-display text-base font-semibold text-[#0D6C75]" aria-label={PET_CARE.name}>
+        <a href="/salvus/" className="flex items-center gap-2.5 font-display text-base font-semibold text-[#0D6C75]" aria-label={PET_CARE.name}>
           <Logo variant="isotipo" className="h-9 w-auto" />
           <span className="tracking-tight">SALVUS</span>
         </a>
@@ -59,7 +59,7 @@ function Header() {
           <a href="#servicios" className="hidden text-sm font-medium text-[#042E3A]/70 transition-colors hover:text-[#0D6C75] sm:inline">
             Servicios
           </a>
-          <a href="/pet-care/panel/" className="rounded-full bg-[#0D6C75] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#17808A]">
+          <a href="/salvus/panel/" className="rounded-full bg-[#0D6C75] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#17808A]">
             Ingresar
           </a>
         </div>

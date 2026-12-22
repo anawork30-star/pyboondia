@@ -6,6 +6,7 @@ import { getSupabase } from './supabase.js'
 
 export const AUTH_EMAIL_DOMAIN = 'aiduoficial.com'
 export const LOGIN_PATH = '/login/'
+export const HOME_PATH = '/marketing-genial/'
 export const PORTAL_PATH = '/planes-comerciales/'
 
 const USERNAME_RE = /^[a-z0-9._-]{3,64}$/
@@ -20,7 +21,8 @@ export function usernameToEmail(username) {
 
 /** Solo acepta rutas internas para evitar redirecciones abiertas (?next=https://otro-sitio). */
 export function safeNext(next) {
-  return typeof next === 'string' && next.startsWith('/') && !next.startsWith('//') ? next : PORTAL_PATH
+  const internal = typeof next === 'string' && next.startsWith('/') && !next.startsWith('//')
+  return internal && !/^\/(salvus|pet-care)/i.test(next) ? next : PORTAL_PATH
 }
 
 const ERRORS = {

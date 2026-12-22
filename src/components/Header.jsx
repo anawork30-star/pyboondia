@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, LockKeyhole, Menu, X } from 'lucide-react'
 import Logo from './Logo'
 import { NAV } from '../config/brand'
+import { HOME_PATH } from '../lib/auth.js'
 
-const hrefFor = (id, onHome) => (onHome ? `#${id}` : `/#${id}`)
+const hrefFor = (id, onHome) => (onHome ? `#${id}` : `${HOME_PATH}#${id}`)
 
 export default function Header({ onHome = true }) {
   const [scrolled, setScrolled] = useState(false)
@@ -79,7 +80,7 @@ export default function Header({ onHome = true }) {
                 : 'py-0'
             }`}
           >
-            <a href={onHome ? '#inicio' : '/'} aria-label="AIDU, ir al inicio" onClick={() => setOpen(false)} className="shrink-0">
+            <a href={onHome ? '#inicio' : HOME_PATH} aria-label="AIDU, ir al inicio" onClick={() => setOpen(false)} className="shrink-0">
               <Logo label={false} className={`w-auto transition-[height] duration-300 ${solid ? 'h-9' : 'h-11'}`} />
             </a>
     

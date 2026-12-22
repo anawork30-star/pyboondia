@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, CircleAlert, Eye, EyeOff, LoaderCircle, LockKeyhole } from 'lucide-react'
 import Logo from '../components/Logo'
-import { getSession, safeNext, signIn } from '../lib/auth.js'
+import { getSession, HOME_PATH, safeNext, signIn } from '../lib/auth.js'
 
 const params = new URLSearchParams(window.location.search)
 const NEXT = safeNext(params.get('next'))
@@ -53,7 +53,7 @@ export default function Login() {
       <section className="grain relative hidden flex-col justify-between bg-ink p-12 text-paper lg:flex">
         <div aria-hidden="true" className="absolute -left-24 top-1/3 h-96 w-96 rounded-full bg-violet/40 blur-3xl" />
         <div aria-hidden="true" className="absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-lime/20 blur-3xl" />
-        <a href="/" aria-label="AIDU, volver al inicio" className="relative w-fit">
+        <a href={HOME_PATH} aria-label="AIDU, volver al inicio" className="relative w-fit">
           <Logo tone="light" label={false} className="h-14 w-auto" />
         </a>
         <div className="relative max-w-md">
@@ -70,10 +70,10 @@ export default function Login() {
       <section className="relative flex flex-col px-4 py-8 sm:px-10">
         <div aria-hidden="true" className="absolute -right-32 -top-20 h-80 w-80 rounded-full bg-violet/15 blur-3xl lg:hidden" />
         <div className="relative flex items-center justify-between">
-          <a href="/" className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-ink">
+          <a href={HOME_PATH} className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-ink">
             <ArrowLeft size={16} aria-hidden="true" /> Volver al sitio
           </a>
-          <a href="/" aria-label="AIDU, volver al inicio" className="lg:hidden">
+          <a href={HOME_PATH} aria-label="AIDU, volver al inicio" className="lg:hidden">
             <Logo label={false} className="h-10 w-auto" />
           </a>
         </div>
@@ -168,7 +168,7 @@ export default function Login() {
 
           <p className="mt-6 text-center text-sm text-muted">
             ¿No tienes acceso? Este espacio es solo para el equipo. Si eres cliente,{' '}
-            <a href="/#contacto" className="font-semibold text-violet hover:underline">
+            <a href={`${HOME_PATH}#contacto`} className="font-semibold text-violet hover:underline">
               escríbenos
             </a>
             .

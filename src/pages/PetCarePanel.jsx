@@ -3,7 +3,8 @@ import {
   Archive, CalendarDays, Check, ChevronLeft, ChevronRight, CircleDollarSign, Images, Inbox, LayoutDashboard, LoaderCircle,
   LogOut, Map as MapIcon, MessageCircle, PawPrint, Plus, Settings, Stethoscope, Trash2, UserRound, Users, Baby, X, Ban,
 } from 'lucide-react'
-import { toLogin, usePortalSession } from '../lib/portalSession.js'
+import { useSalvusSession } from '../lib/salvusSession.js'
+import SalvusLogin from '../components/petcare/SalvusLogin.jsx'
 import {
   addDaysLocal, buildClientWhatsAppUrl, colorForService, confirmRequest, createBlock, deleteBlock, deleteRequest, formatDay,
   formatTime, friendlyError, isPetCareAdmin, loadAgenda, setRequestStatus, splitContact, startOfDay, SERVICE_COLORS,
@@ -19,7 +20,6 @@ import { BTN, CARD, Empty, FIELD, PageTitle } from '../components/petcare/panelU
 import { careError, loadCare } from '../lib/petCareCare.js'
 import './petcare.css'
 
-const PANEL_PATH = '/pet-care/panel/'
 const ROUTES = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'mensajes', label: 'Mensajes', icon: Inbox },
@@ -65,7 +65,7 @@ function useHashRoute() {
 }
 
 export default function PetCarePanel() {
-  const { session, email, logout, leaving } = usePortalSession()
+  const { session, loading, notice, email, logout, leaving, expire, refreshSession } = useSalvusSession()
   const route = useHashRoute()
   const [access, setAccess] = useState('checking')
   const [data, setData] = useState({ requests: [], slots: [] })
@@ -87,10 +87,10 @@ export default function PetCarePanel() {
     try {
       setData(await loadAgenda())
     } catch (err) {
-      if (err?.code === 'EXPIRED') return toLogin('expirada', PANEL_PATH)
+      if (err?.code === 'EXPIRED') return expire()
       setToast(friendlyError(err, 'No pudimos cargar la información.'))
     }
-  }, [])
+  }, [expire])
 
   useEffect(() => {
     if (!session) return
@@ -102,10 +102,10 @@ export default function PetCarePanel() {
         reloadCare()
       })
       .catch((err) => {
-        if (err?.code === 'EXPIRED') return toLogin('expirada', PANEL_PATH)
+        if (err?.code === 'EXPIRED') return expire()
         setAccess('denied')
       })
-  }, [session, refresh, reloadCare])
+  }, [session, refresh, reloadCare, expire])
 
   useEffect(() => {
     if (!toast) return
@@ -130,6 +130,8 @@ export default function PetCarePanel() {
   const citas = useMemo(() => data.requests.filter((r) => r.kind === 'cita'), [data.requests])
   const newMessages = messages.filter((m) => m.status === 'pendiente').length
   const pendingCitas = citas.filter((c) => c.status === 'pendiente')
+
+  if (!loading && !session) return <SalvusLogin notice={notice} onSignedIn={() => { setAccess('checking'); refreshSession() }} />
 
   if (access === 'checking' || !session) {
     return (
@@ -214,7 +216,7 @@ function Shell({ route, email, onLogout, leaving, badges = {}, children }) {
             <p className="hidden text-sm text-[#042E3A]/60 lg:block">{label}</p>
             <div className="flex items-center gap-3">
               {email && <span className="hidden text-sm font-medium text-[#042E3A]/60 sm:inline">{email.split('@')[0]}</span>}
-              <a href="/pet-care/" className="hidden rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#0D6C75] shadow-sm sm:inline-block">Ver sitio</a>
+              <a href="/salvus/" className="hidden rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#0D6C75] shadow-sm sm:inline-block">Ver sitio</a>
               <button type="button" onClick={onLogout} disabled={leaving} className="rounded-full bg-[#FFFFFF]/15 p-2.5 lg:hidden" aria-label="Cerrar sesión">
                 <LogOut size={17} aria-hidden="true" />
               </button>
@@ -730,7 +732,7 @@ function Perfil({ email, onLogout, leaving }) {
         <span className="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-[#0A525C] to-[#042E3A] text-white"><UserRound size={34} aria-hidden="true" /></span>
         <div className="min-w-0 flex-1">
           <p className="font-display text-2xl font-medium">{PET_CARE.owner}</p>
-          <p className="truncate text-sm text-[#042E3A]/60">{email}</p>
+          <p className="truncate text-sm text-[#042E3A]/60">{email.split('@')[0]}</p>
           <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#0D6C75]">Administradora</p>
         </div>
         <button type="button" onClick={onLogout} disabled={leaving} className={`${BTN} bg-[#042E3A] text-white`}>

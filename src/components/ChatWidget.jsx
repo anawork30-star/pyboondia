@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowUp, Sparkles, X } from 'lucide-react'
 import { askAssistant } from '../lib/chat.js'
+import { HOME_PATH } from '../lib/auth.js'
 
 const STORAGE_KEY = 'aidu-chat'
 const GREETING = {
@@ -75,7 +76,7 @@ export default function ChatWidget({ onHome = true }) {
   }
 
   const showSuggestions = messages.length <= 1 && !busy
-  const contactHref = onHome ? '#contacto' : '/#contacto'
+  const contactHref = onHome ? '#contacto' : `${HOME_PATH}#contacto`
 
   return (
     <div className="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">

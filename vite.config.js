@@ -4,17 +4,21 @@ import { defineConfig, loadEnv } from 'vite'
 
 // Páginas del sitio: cada una genera un HTML estático con URL limpia (p. ej. /privacidad/).
 const PAGES = {
-  main: 'index.html',
+  root: 'index.html',
+  main: 'marketing-genial/index.html',
   privacidad: 'privacidad/index.html',
   terminos: 'terminos/index.html',
   login: 'login/index.html',
   planes: 'planes-comerciales/index.html',
   tareas: 'tareas/index.html',
-  petCare: 'pet-care/index.html',
-  petCarePanel: 'pet-care/panel/index.html',
+  salvus: 'salvus/index.html',
+  salvusPanel: 'salvus/panel/index.html',
+  // Direcciones antiguas de SALVUS: solo reenvían a las nuevas.
+  petCareOld: 'pet-care/index.html',
+  petCarePanelOld: 'pet-care/panel/index.html',
   notFound: '404.html',
 }
-const SITEMAP_PATHS = ['/', '/privacidad/', '/terminos/', '/pet-care/']
+const SITEMAP_PATHS = ['/marketing-genial/', '/privacidad/', '/terminos/']
 
 /**
  * Sello de versión para SALVUS: cada build tiene un id. Las páginas de SALVUS lo comparan con
@@ -49,7 +53,7 @@ function siteMeta(siteUrl) {
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\nDisallow: /login/\nDisallow: /planes-comerciales/\nDisallow: /tareas/\nDisallow: /pet-care/panel/\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+        source: `User-agent: *\nAllow: /\nDisallow: /login/\nDisallow: /planes-comerciales/\nDisallow: /tareas/\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
       })
     },
   }

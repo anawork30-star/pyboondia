@@ -1,5 +1,6 @@
 import { KanbanSquare, LoaderCircle, LogOut, ShieldCheck, Tags } from 'lucide-react'
 import Logo from './Logo'
+import { HOME_PATH } from '../lib/auth.js'
 
 const PORTAL_NAV = [
   { id: 'planes', href: '/planes-comerciales/', label: 'Planes', icon: Tags },
@@ -12,7 +13,7 @@ export default function PortalBar({ current, email, onLogout, leaving }) {
       <div className="container-x">
         <div className="flex items-center justify-between gap-2 rounded-full bg-white/85 py-2 pl-4 pr-2 shadow-[0_12px_40px_-12px_rgb(20_18_24/0.25)] ring-1 ring-ink/5 backdrop-blur-xl sm:pl-6">
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <a href="/" aria-label="AIDU, ir al sitio público" className="shrink-0">
+            <a href={HOME_PATH} aria-label="AIDU, ir al sitio público" className="shrink-0">
               <Logo label={false} className="h-8 w-auto sm:h-9" />
             </a>
             <span className="hidden items-center gap-1.5 rounded-full bg-violet-soft px-3 py-1 text-xs font-semibold text-violet lg:inline-flex">

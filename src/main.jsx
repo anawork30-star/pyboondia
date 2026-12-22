@@ -13,12 +13,11 @@ const PAGES = {
   home: Home,
   privacidad: lazy(() => import('./pages/Legal.jsx')),
   terminos: lazy(() => import('./pages/Legal.jsx')),
-  'not-found': lazy(() => import('./pages/NotFound.jsx')),
   login: lazy(() => import('./pages/Login.jsx')),
   planes: lazy(() => import('./pages/PlanesComerciales.jsx')),
   tareas: lazy(() => import('./pages/Tareas.jsx')),
-  'pet-care': lazy(() => import('./pages/PetCare.jsx')),
-  'pet-care-panel': lazy(() => import('./pages/PetCarePanel.jsx')),
+  salvus: lazy(() => import('./pages/PetCare.jsx')),
+  'salvus-panel': lazy(() => import('./pages/PetCarePanel.jsx')),
 }
 
 const page = document.body.dataset.page in PAGES ? document.body.dataset.page : 'home'
@@ -31,6 +30,6 @@ createRoot(document.getElementById('root')).render(
       <Page doc={page} />
     </Suspense>
     {/* El asistente no se muestra en el área privada */}
-    {!['login', 'planes', 'tareas', 'pet-care', 'pet-care-panel'].includes(page) && <ChatWidget onHome={page === 'home'} />}
+    {!['login', 'planes', 'tareas', 'salvus', 'salvus-panel'].includes(page) && <ChatWidget onHome={page === 'home'} />}
   </StrictMode>,
 )

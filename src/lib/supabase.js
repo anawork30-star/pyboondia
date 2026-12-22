@@ -8,13 +8,16 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY
 
 export const isSupabaseConfigured = Boolean(url && key)
 
+// SALVUS y el portal de AIDU guardan sesiones separadas: entrar a una no abre la otra.
+const storageKey = globalThis.location?.pathname.startsWith('/salvus') ? 'salvus-auth' : 'aidu-portal-auth'
+
 let clientPromise = null
 
 /** Devuelve el cliente de Supabase, o null si faltan las variables de entorno. */
 export function getSupabase() {
   if (!isSupabaseConfigured) return Promise.resolve(null)
   clientPromise ??= import('@supabase/supabase-js').then(({ createClient }) =>
-    createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'aidu-portal-auth' } }),
+    createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, storageKey } }),
   )
   return clientPromise
 }

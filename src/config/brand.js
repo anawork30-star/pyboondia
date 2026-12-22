@@ -14,6 +14,7 @@ export const BRAND = {
   tagline: 'Agencia de marketing digital estratégico',
   description:
     'Estrategia basada en datos, redes sociales, creadores UGC, páginas web y chatbots con inteligencia artificial para marcas que quieren crecer con decisiones informadas.',
+  homePath: '/marketing-genial/',
   siteUrl: clean(env.VITE_SITE_URL) || 'https://www.aiduoficial.com',
   city: clean(env.VITE_CITY),
 }
