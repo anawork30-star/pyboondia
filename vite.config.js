@@ -11,6 +11,7 @@ const PAGES = {
   planes: 'planes-comerciales/index.html',
   tareas: 'tareas/index.html',
   petCare: 'pet-care/index.html',
+  petCarePanel: 'pet-care/panel/index.html',
   notFound: '404.html',
 }
 const SITEMAP_PATHS = ['/', '/privacidad/', '/terminos/', '/pet-care/']
@@ -33,7 +34,7 @@ function siteMeta(siteUrl) {
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\nDisallow: /login/\nDisallow: /planes-comerciales/\nDisallow: /tareas/\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+        source: `User-agent: *\nAllow: /\nDisallow: /login/\nDisallow: /planes-comerciales/\nDisallow: /tareas/\nDisallow: /pet-care/panel/\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
       })
     },
   }

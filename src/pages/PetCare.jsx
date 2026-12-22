@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { ArrowUpRight, CalendarHeart, HeartPulse, House, PawPrint, Sparkles } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import Logo from '../components/Logo'
-import { CONTACT } from '../config/brand'
 import { PET_CARE } from '../data/petCare'
 import { DrawLine, OrbitArt, PawTrail } from '../components/PetCareVisuals.jsx'
+import RequestDialog from '../components/petcare/RequestDialog.jsx'
+import CatIcon from '../components/petcare/CatIcon.jsx'
 import './petcare.css'
 
 // Subpágina de marca "AIDU PET CARE". Su identidad es independiente del sitio de la agencia:
@@ -20,21 +22,23 @@ const TONES = {
 const BUTTON =
   'group inline-flex items-center justify-center gap-2 rounded-full bg-[#5630A8] px-7 py-4 text-sm font-semibold text-[#FFFAF8] shadow-[0_14px_34px_-14px_rgb(86_48_168/0.7)] transition-[transform,background-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#7952D8] hover:shadow-[0_20px_40px_-16px_rgb(86_48_168/0.8)] focus-visible:outline-[#7952D8]'
 
-const contactHref = CONTACT.whatsappUrl || '/#contacto'
 
 export default function PetCare() {
+  const [dialog, setDialog] = useState(null) // null | 'cita' | 'mensaje'
+  const open = (mode) => setDialog(mode)
   return (
     <div className="min-h-dvh bg-[#FFFAF8] font-sans text-[#272235] antialiased selection:bg-[#D9C8FA]">
       <Header />
       <main id="contenido">
-        <Hero />
+        <Hero onMessage={() => open('mensaje')} />
         <Marquee />
         <Concept />
         <Process />
-        <Services />
-        <Cta />
+        <Services onBook={() => open('cita')} />
+        <Cta onMessage={() => open('mensaje')} />
       </main>
       <Footer />
+      {dialog && <RequestDialog key={dialog} mode={dialog} onClose={() => setDialog(null)} />}
     </div>
   )
 }
@@ -47,9 +51,7 @@ function Header() {
         className="mx-auto flex max-w-6xl items-center justify-between rounded-full bg-[#FFFAF8]/80 px-4 py-2.5 shadow-[0_12px_40px_-18px_rgb(86_48_168/0.4)] ring-1 ring-[#5630A8]/10 backdrop-blur-xl sm:px-6"
       >
         <a href="/pet-care/" className="flex items-center gap-2.5 font-display text-base font-semibold text-[#5630A8]" aria-label={PET_CARE.name}>
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-[#5630A8] text-[#FFFAF8]">
-            <PawPrint size={18} aria-hidden="true" />
-          </span>
+          <CatIcon className="h-9 w-9" />
           <span className="tracking-tight">AIDU PET CARE</span>
         </a>
         <div className="flex items-center gap-2 sm:gap-4">
@@ -66,7 +68,7 @@ function Header() {
   )
 }
 
-function Hero() {
+function Hero({ onMessage }) {
   return (
     <section className="relative isolate overflow-hidden bg-[#F0E9FF] pb-24 pt-32 sm:pt-40 lg:pb-32">
       {/* Formas orgánicas que respiran y luz violeta */}
@@ -92,9 +94,9 @@ function Hero() {
               Conocer servicios
               <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </a>
-            <a href={contactHref} className="rounded-full px-5 py-4 text-sm font-semibold text-[#5630A8] underline-offset-4 transition-colors hover:text-[#7952D8] hover:underline">
+            <button type="button" onClick={onMessage} className="rounded-full px-5 py-4 text-sm font-semibold text-[#5630A8] underline-offset-4 transition-colors hover:text-[#7952D8] hover:underline">
               Hablar con Sara
-            </a>
+            </button>
           </div>
           <PawTrail className="pc-rise mt-10 hidden h-20 w-56 opacity-80 sm:block" />
         </div>
@@ -196,7 +198,7 @@ function Concept() {
   )
 }
 
-function Services() {
+function Services({ onBook }) {
   return (
     <section id="servicios" aria-labelledby="servicios-titulo" className="relative bg-[#F0E9FF] py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -225,10 +227,10 @@ function Services() {
                   </span>
                   <h3 className="mt-8 font-display text-2xl font-medium tracking-[-0.01em]">{s.title}</h3>
                   <p className={`mt-3 leading-relaxed ${t.text}`}>{s.text}</p>
-                  <a href={contactHref} className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">
+                  <button type="button" onClick={onBook} className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">
                     Agendar
                     <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
+                  </button>
                 </article>
               </Reveal>
             )
@@ -239,24 +241,25 @@ function Services() {
   )
 }
 
-function Cta() {
+function Cta({ onMessage }) {
   return (
     <section aria-labelledby="cta" className="bg-[#FFFAF8] px-5 py-24 sm:px-8 sm:py-32">
       <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[3rem] bg-gradient-to-br from-[#5630A8] via-[#7952D8] to-[#A98AEF] px-8 py-16 text-center text-[#FFFAF8] shadow-[0_40px_100px_-40px_rgb(86_48_168/0.8)] sm:px-16 sm:py-24">
         <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-[#D9C8FA]/25 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 rounded-full bg-[#F0E9FF]/20 blur-3xl" />
-        <PawPrint size={44} strokeWidth={1.25} className="relative mx-auto text-[#D9C8FA]" aria-hidden="true" />
+        <CatIcon className="relative mx-auto h-20 w-20" />
         <h2 id="cta" className="relative mt-6 font-display text-4xl font-medium leading-tight tracking-[-0.02em] sm:text-6xl">
           Cuidemos juntos <span className="italic">a quien más quieres.</span>
         </h2>
         <p className="relative mx-auto mt-6 max-w-md text-[#FFFAF8]/80">Escríbenos y cuéntanos sobre tu compañero.</p>
-        <a
-          href={contactHref}
+        <button
+          type="button"
+          onClick={onMessage}
           className="relative mt-10 inline-flex items-center gap-2 rounded-full bg-[#FFFAF8] px-8 py-4 text-sm font-semibold text-[#5630A8] shadow-lg transition-[transform,background-color,color] duration-300 hover:-translate-y-0.5 hover:bg-[#D9C8FA] hover:text-[#272235]"
         >
           Escribir a Sara
           <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
+        </button>
       </Reveal>
     </section>
   )
