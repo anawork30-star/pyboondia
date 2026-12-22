@@ -10,20 +10,6 @@
     <meta name="theme-color" content="#f6f3ee" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- App instalable "Mis tareas" (acceso directo en el celular) -->
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Mis tareas" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <script>
-      // Guarda el aviso de instalación aunque llegue antes de que cargue la página de tareas.
-      window.addEventListener('beforeinstallprompt', function (e) {
-        e.preventDefault()
-        window.__aiduInstall = e
-        window.dispatchEvent(new Event('aidu-installable'))
-      })
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,11 +17,12 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&display=swap"
     />
     <script type="module" crossorigin src="/assets/Logo-Be8cEOuE.js"></script>
-    <script type="module" crossorigin src="/assets/lock-keyhole-zWd66bvT.js"></script>
-    <script type="module" crossorigin src="/assets/main-DVRYwUGd.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/main-55aU9B73.css">
+    <script type="module" crossorigin src="/assets/arrow-up-right-CxG_vY2U.js"></script>
+    <script type="module" crossorigin src="/assets/lock-keyhole-BYsUetzv.js"></script>
+    <script type="module" crossorigin src="/assets/main-BUohLA09.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-CRrBOfTT.css">
   </head>
   <body data-page="planes">
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
