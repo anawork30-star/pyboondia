@@ -1,0 +1,49 @@
+<!doctype html>
+<html data-brand="salvus" lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // SALVUS: si el sitio cambió, borra la caché del navegador y recarga una sola vez.
+      (function () {
+        var BUILD = "mxz42iqf";
+        fetch("/build.json", { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || j.id === BUILD) return;
+            var key = "salvus-reload-" + j.id;
+            try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+            var jobs = [];
+            if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+            if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+            Promise.all(jobs).then(function () {
+              location.replace(location.pathname + "?v=" + j.id + location.hash);
+            });
+          })
+          .catch(function () {});
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda · SALVUS</title>
+    <meta name="description" content="Acceso privado a la agenda de SALVUS." />
+    <!-- Área privada: no debe aparecer en buscadores -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="salvus-build" content="mxz42iqf" />
+    <meta name="theme-color" content="#7BD6D9" />
+    <link rel="icon" type="image/png" href="/images/salvus/isotipo.png" />
+    <link rel="apple-touch-icon" href="/images/salvus/isotipo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Nunito:ital,wght@0,400..900;1,400..800&display=swap"
+    />
+    <script type="module" crossorigin src="/assets/jsx-runtime-rIOmpgAx.js"></script>
+    <script type="module" crossorigin src="/assets/arrow-up-right-tVTp6p3k.js"></script>
+    <script type="module" crossorigin src="/assets/lock-keyhole-CelPm_mY.js"></script>
+    <script type="module" crossorigin src="/assets/main-Bsi6N6Fc.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-CCI7CNUL.css">
+  </head>
+  <body data-page="salvus-panel">
+    <div id="root"></div>
+  </body>
+</html>

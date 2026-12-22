@@ -3,6 +3,5 @@ Allow: /
 Disallow: /login/
 Disallow: /planes-comerciales/
 Disallow: /tareas/
-Disallow: /pet-care/panel/
 
 Sitemap: https://www.aiduoficial.com/sitemap.xml
