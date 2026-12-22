@@ -16,6 +16,7 @@ import {
 
 const INPUT =
   'w-full rounded-2xl border border-[#272235]/15 bg-white px-4 py-3 text-[15px] text-[#272235] placeholder:text-[#272235]/40 transition-colors hover:border-[#5630A8]/40 focus:border-[#5630A8] focus:outline-none focus:ring-4 focus:ring-[#5630A8]/15'
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const LABEL = 'mb-1.5 block text-sm font-semibold text-[#272235]'
 
 /**
@@ -29,7 +30,7 @@ export default function RequestDialog({ mode, onClose }) {
   const [loadError, setLoadError] = useState('')
   const [day, setDay] = useState(days[0])
   const [hour, setHour] = useState(null)
-  const [form, setForm] = useState({ name: '', contact: '', pet: '', service: '', address: '', barrio: '', message: '', consent: false })
+  const [form, setForm] = useState({ name: '', email: '', phone: '', pet: '', service: '', address: '', barrio: '', message: '', consent: false })
   const [status, setStatus] = useState('idle') // idle | sending | done
   const [error, setError] = useState('')
   const [now] = useState(() => new Date())
@@ -62,7 +63,8 @@ export default function RequestDialog({ mode, onClose }) {
     e.preventDefault()
     setError('')
     if (!form.name.trim() || form.name.trim().length < 2) return setError('Escribe tu nombre.')
-    if (form.contact.trim().length < 5) return setError('Déjanos un correo o un teléfono para responderte.')
+    if (!EMAIL_RE.test(form.email.trim())) return setError('Escribe un correo válido (ej.: nombre@correo.com).')
+    if (form.phone.replace(/\D/g, '').length < 7) return setError('Escribe un teléfono de contacto válido.')
     if (!form.consent) return setError('Marca la autorización para tratar tus datos.')
     if (isCita && !hour && hour !== 0) return setError('Elige un horario libre.')
     if (isCita && form.address.trim().length < 5) return setError('Escribe la dirección donde será la cita (calle, carrera, número y barrio).')
@@ -74,7 +76,7 @@ export default function RequestDialog({ mode, onClose }) {
       await submitRequest({
         kind: mode,
         name: form.name.trim(),
-        contact: form.contact.trim(),
+        contact: `${form.email.trim()} · ${form.phone.trim()}`,
         pet: form.pet.trim(),
         service: form.service,
         address: form.address.trim(),
@@ -105,7 +107,7 @@ export default function RequestDialog({ mode, onClose }) {
       }}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-labelledby={`${uid}-title`}
-      className="m-auto max-h-[92dvh] w-[min(40rem,calc(100vw-1.5rem))] overflow-y-auto rounded-[2rem] bg-[#FFFAF8] p-0 text-[#272235] shadow-2xl backdrop:bg-[#272235]/50 backdrop:backdrop-blur-sm"
+      className="m-auto max-h-[92dvh] w-[min(40rem,calc(100vw-1.5rem))] max-w-[calc(100vw-1.5rem)] overflow-x-hidden overflow-y-auto rounded-[2rem] bg-[#FFFAF8] p-0 text-[#272235] shadow-2xl backdrop:bg-[#272235]/50 backdrop:backdrop-blur-sm"
     >
       {status === 'done' ? (
         <div className="p-8 text-center sm:p-12">
@@ -211,10 +213,16 @@ export default function RequestDialog({ mode, onClose }) {
               <input id={`${uid}-name`} className={INPUT} maxLength={80} autoComplete="name" value={form.name} onChange={(e) => set('name', e.target.value)} />
             </div>
             <div>
-              <label htmlFor={`${uid}-contact`} className={LABEL}>
-                Correo o teléfono
+              <label htmlFor={`${uid}-email`} className={LABEL}>
+                Correo electrónico <span className="text-[#5630A8]">*</span>
               </label>
-              <input id={`${uid}-contact`} className={INPUT} maxLength={120} autoComplete="email" value={form.contact} onChange={(e) => set('contact', e.target.value)} />
+              <input id={`${uid}-email`} type="email" required className={INPUT} maxLength={254} autoComplete="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
+            </div>
+            <div>
+              <label htmlFor={`${uid}-phone`} className={LABEL}>
+                Teléfono <span className="text-[#5630A8]">*</span>
+              </label>
+              <input id={`${uid}-phone`} type="tel" required className={INPUT} maxLength={24} autoComplete="tel" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
             </div>
           </div>
 

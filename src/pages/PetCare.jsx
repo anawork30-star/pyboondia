@@ -103,11 +103,19 @@ function Hero({ onMessage }) {
 
         {/* Composición animada. Cuando tengas fotos, reemplaza OrbitArt por una <img> dentro de este bloque. */}
         <div className="pc-rise relative mx-auto w-full max-w-md lg:max-w-none" style={{ '--d': '250ms' }}>
-          <figure className="relative overflow-hidden rounded-[2.25rem] shadow-[0_30px_70px_-30px_rgb(86_48_168/0.7)] ring-1 ring-[#5630A8]/10">
-            <img src="/images/salvus/perro-sofa.webp" alt="Perro feliz sentado en un sofá con cojines morados" width="1080" height="1080" className="aspect-square w-full object-cover" fetchPriority="high" />
-            <figcaption className="absolute bottom-3 right-3 rounded-full bg-[#272235]/70 px-3 py-1 text-[11px] font-medium text-[#FFFAF8] backdrop-blur">Imagen generada con IA</figcaption>
-          </figure>
+          {/* Imágenes generadas con IA (ilustrativas, no son pacientes reales). */}
+          <div className="relative">
+            <figure className="pc-float-slow relative ml-auto w-[82%] overflow-hidden rounded-[2.25rem] shadow-[0_30px_70px_-30px_rgb(86_48_168/0.7)] ring-1 ring-[#5630A8]/10">
+              <img src="/images/salvus/perro-sofa.webp" alt="Perro feliz sentado en un sofá con cojines morados" width="1080" height="1080" className="block h-auto w-full" fetchPriority="high" />
+            </figure>
+            <figure className="pc-float absolute bottom-[-6%] left-0 w-[46%] overflow-hidden rounded-[1.75rem] border-4 border-[#FFFAF8] shadow-[0_24px_50px_-22px_rgb(39_34_53/0.6)]">
+              <img src="/images/salvus/gato-manta.webp" alt="Gato atigrado descansando en una manta morada" width="1080" height="1350" className="block h-auto w-full" loading="lazy" />
+            </figure>
+            <figure className="pc-float-slow absolute right-0 top-[-4%] w-[36%] overflow-hidden rounded-[1.5rem] border-4 border-[#FFFAF8] shadow-[0_24px_50px_-22px_rgb(39_34_53/0.6)]">
+              <img src="/images/salvus/veterinaria-domicilio.webp" alt="Veterinaria revisando a un perro en casa" width="1080" height="1350" className="block h-auto w-full" loading="lazy" />
+            </figure>
 
+          </div>
           <div className="pc-float absolute -left-2 top-8 flex items-center gap-3 rounded-2xl bg-[#FFFAF8] px-4 py-3 shadow-[0_18px_40px_-18px_rgb(86_48_168/0.45)] ring-1 ring-[#5630A8]/10 sm:-left-10">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-[#D9C8FA] text-[#5630A8]">
               <HeartPulse size={18} aria-hidden="true" />
@@ -211,10 +219,9 @@ function PhotoBand() {
       <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
         {items.map((it, i) => (
           <figure key={it.src} className="pc-rise group relative overflow-hidden rounded-[2rem] ring-1 ring-[#5630A8]/10" style={{ '--d': `${i * 120}ms` }}>
-            <img src={it.src} alt={it.alt} width="1080" height="1350" loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105 md:aspect-[4/4.2]" />
+            <img src={it.src} alt={it.alt} width="1080" height="1350" loading="lazy" className="block h-auto w-full transition-transform duration-700 group-hover:scale-105" />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#272235]/80 to-transparent p-6 text-[#FFFAF8]">
               <span className="font-display text-2xl font-medium">{it.title}</span>
-              <span className="mt-1 block text-[11px] text-white/70">Imagen generada con IA, ilustrativa</span>
             </figcaption>
           </figure>
         ))}
@@ -280,19 +287,19 @@ function InstagramWork() {
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
-        <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
+        <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {INSTAGRAM_POSTS.map((post, i) => (
             <li key={post.title} className="pc-rise" style={{ '--d': `${i * 90}ms` }}>
-              <a href={post.url || INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="group relative flex aspect-square flex-col justify-end overflow-hidden rounded-[1.75rem] p-5 text-[#FFFAF8] shadow-[0_18px_40px_-24px_rgb(86_48_168/0.7)] sm:p-7" style={{ background: post.tone }}>
+              <a href={post.url || INSTAGRAM.url} target="_blank" rel="noopener noreferrer" className="group relative flex min-h-[15rem] flex-col justify-between overflow-hidden rounded-[1.75rem] p-6 text-[#FFFAF8] shadow-[0_18px_40px_-24px_rgb(86_48_168/0.7)]" style={{ background: post.tone }}>
                 <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 transition-transform duration-700 group-hover:scale-150" aria-hidden="true" />
-                <span className="absolute left-5 top-5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]">{post.kind}</span>
-                <h3 className="relative font-display text-xl font-medium leading-tight sm:text-2xl">{post.title}</h3>
-                <p className="relative mt-2 text-sm text-white/80">{post.caption}</p>
+                <span className="relative w-fit rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]">{post.kind}</span>
+                <h3 className="relative mt-6 font-display text-2xl font-medium leading-tight">{post.title}</h3>
+                <p className="relative mt-2 text-sm text-white/85">{post.caption}</p>
               </a>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-[#272235]/55">Las piezas de esta sección son ejemplos del estilo de la marca. Las fotos reales de Sara se reemplazan en el archivo de datos.</p>
+        
       </div>
     </section>
   )

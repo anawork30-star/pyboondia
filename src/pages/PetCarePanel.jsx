@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Ban, CalendarDays, Check, CheckCheck, Inbox, LoaderCircle, LogOut, MapPin, MessageSquareText, ShieldCheck, X } from 'lucide-react'
+import { Ban, CalendarDays, Check, CheckCheck, ChevronLeft, ChevronRight, Inbox, LoaderCircle, LogOut, MapPin, MessageSquareText, ShieldCheck, X } from 'lucide-react'
 import { toLogin, usePortalSession } from '../lib/portalSession.js'
 import {
   addDaysLocal,
@@ -15,6 +15,7 @@ import {
   startOfDay,
 } from '../lib/petCareAgenda.js'
 import { PET_CARE } from '../data/petCare'
+import { colorForService } from '../lib/petCareAgenda.js'
 import PanelCalendar from '../components/petcare/PanelCalendar.jsx'
 import CitasMap from '../components/petcare/CitasMap.jsx'
 import './petcare.css'
@@ -130,7 +131,7 @@ export default function PetCarePanel() {
         </div>
       </div>
 
-      <div role="tablist" aria-label="Secciones" className="mt-8 inline-flex rounded-full bg-white p-1 shadow-sm ring-1 ring-[#272235]/10">
+      <div role="tablist" aria-label="Secciones" className="mt-8 flex max-w-full gap-1 overflow-x-auto rounded-full bg-white p-1 shadow-sm ring-1 ring-[#272235]/10 [scrollbar-width:none]">
         {[
           { id: 'solicitudes', label: `Solicitudes${pending.length ? ` (${pending.length})` : ''}`, icon: Inbox },
           { id: 'agenda', label: 'Calendario', icon: CalendarDays },
@@ -143,7 +144,7 @@ export default function PetCarePanel() {
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`${BTN} py-2 ${tab === id ? 'bg-[#272235] text-[#FFFAF8]' : 'text-[#272235]/65 hover:text-[#5630A8]'}`}
+            className={`${BTN} shrink-0 whitespace-nowrap py-2 ${tab === id ? 'bg-[#272235] text-[#FFFAF8]' : 'text-[#272235]/65 hover:text-[#5630A8]'}`}
           >
             <Icon size={16} aria-hidden="true" />
             {label}
@@ -208,12 +209,7 @@ export default function PetCarePanel() {
         )}
 
         {tab === 'mapa' && (
-          <div className="space-y-4">
-            <CitasMap items={mapItems} />
-            <p className="text-sm text-[#272235]/60">
-              Morado oscuro: citas confirmadas. Morado claro: solicitudes por confirmar. Los puntos se ubican por barrio.
-            </p>
-          </div>
+          <MapaDia items={mapItems} />
         )}
 
         {tab === 'bloquear' && <BlockForm onCreated={refresh} setToast={setToast} />}
@@ -223,6 +219,40 @@ export default function PetCarePanel() {
         {toast && <p className="rounded-2xl bg-[#272235] px-5 py-3 text-sm font-medium text-[#FFFAF8] shadow-xl">{toast}</p>}
       </div>
     </Shell>
+  )
+}
+
+function MapaDia({ items }) {
+  const [day, setDay] = useState(() => startOfDay(new Date()))
+  const sameDay = (iso) => new Date(iso).toDateString() === day.toDateString()
+  const dayItems = items.filter((x) => sameDay(x.starts_at)).sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at))
+  const multi = dayItems.length > 1
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.5rem] bg-white p-4 ring-1 ring-[#272235]/5">
+        <div className="flex items-center gap-2">
+          <button type="button" aria-label="Día anterior" onClick={() => setDay(addDaysLocal(day, -1))} className="grid h-10 w-10 place-items-center rounded-full bg-[#F0E9FF] text-[#5630A8]"><ChevronLeft size={18} aria-hidden="true" /></button>
+          <p className="min-w-[12rem] text-center font-semibold">{day.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, (c) => c.toUpperCase())}</p>
+          <button type="button" aria-label="Día siguiente" onClick={() => setDay(addDaysLocal(day, 1))} className="grid h-10 w-10 place-items-center rounded-full bg-[#F0E9FF] text-[#5630A8]"><ChevronRight size={18} aria-hidden="true" /></button>
+        </div>
+        <p className="text-sm text-[#272235]/60">{dayItems.length} {dayItems.length === 1 ? 'parada' : 'paradas'}{multi ? ' · ruta en moto' : ''}</p>
+      </div>
+      <CitasMap items={dayItems} route={multi} />
+      {multi && (
+        <ol className="space-y-2">
+          {dayItems.map((x, i) => (
+            <li key={x.id} className="flex items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#272235]/5">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold text-[#FFFAF8]" style={{ background: colorForService(x.service) }}>{i + 1}</span>
+              <div className="text-sm">
+                <p className="font-semibold">{formatTime(new Date(x.starts_at))} · {x.name}{x.pet ? ` · ${x.pet}` : ''}</p>
+                <p className="text-[#272235]/70">{x.address}{x.barrio ? ` · ${x.barrio}` : ''}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      <p className="text-sm text-[#272235]/60">Los puntos se ubican por barrio y la ruta es una guía aproximada. Morado oscuro o color del servicio: confirmadas. Morado claro: por confirmar.</p>
+    </div>
   )
 }
 

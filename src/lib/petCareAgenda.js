@@ -4,6 +4,16 @@ import { getSupabase } from './supabase.js'
 
 export const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17] // inicio de cada bloque de 1 hora
 
+/** Color por línea de negocio, para que Sara distinga cada cita de un vistazo. */
+export const SERVICE_COLORS = {
+  'Chequeo de bienestar': '#5630A8',
+  'Rutinas y acompañamiento': '#E0A030',
+  'Cuidado en casa': '#1FA37A',
+  'Bienestar y estética': '#E4568A',
+  'No estoy seguro': '#6B7280',
+}
+export const colorForService = (service) => SERVICE_COLORS[service] ?? '#A98AEF'
+
 export const SERVICE_OPTIONS = ['Chequeo de bienestar', 'Rutinas y acompañamiento', 'Cuidado en casa', 'Bienestar y estética', 'No estoy seguro']
 
 const MESSAGES = {
@@ -114,7 +124,7 @@ export async function loadAgenda() {
       .select('id, kind, name, contact, pet, service, starts_at, ends_at, message, status, created_at, address, barrio')
       .order('created_at', { ascending: false })
       .limit(200),
-    supabase.from('pet_care_slots').select('id, starts_at, ends_at, note, address, barrio').gte('ends_at', since).order('starts_at', { ascending: true }),
+    supabase.from('pet_care_slots').select('id, starts_at, ends_at, note, address, barrio, service').gte('ends_at', since).order('starts_at', { ascending: true }),
   ])
   if (requests.error) throw requests.error
   if (slots.error) throw slots.error
