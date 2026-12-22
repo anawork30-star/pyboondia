@@ -1,0 +1,68 @@
+/* Animaciones de la subpágina AIDU PET CARE. Solo afectan a esta página. */
+
+@keyframes pc-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pc-blob {
+  0%, 100% { border-radius: 46% 54% 42% 58% / 40% 46% 54% 60%; transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { border-radius: 58% 42% 55% 45% / 52% 40% 60% 48%; transform: translate3d(12px, -18px, 0) rotate(6deg); }
+}
+@keyframes pc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pc-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes pc-orbit-rev {
+  to { transform: rotate(-360deg); }
+}
+@keyframes pc-step {
+  0% { opacity: 0; transform: translateY(10px) scale(0.6) rotate(-12deg); }
+  60% { opacity: 1; transform: translateY(-2px) scale(1.08) rotate(4deg); }
+  100% { opacity: 0.9; transform: none; }
+}
+@keyframes pc-marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes pc-draw {
+  from { stroke-dashoffset: 400; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pc-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(121 82 216 / 0.45); }
+  100% { box-shadow: 0 0 0 22px rgb(121 82 216 / 0); }
+}
+@keyframes pc-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.pc-rise {
+  opacity: 0;
+  animation: pc-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.pc-blob { animation: pc-blob 14s ease-in-out infinite; }
+.pc-float { animation: pc-float 6s ease-in-out infinite; }
+.pc-float-slow { animation: pc-float 9s ease-in-out infinite; animation-delay: -2s; }
+.pc-orbit { animation: pc-orbit 36s linear infinite; }
+.pc-orbit-rev { animation: pc-orbit-rev 48s linear infinite; }
+.pc-step { opacity: 0; animation: pc-step 0.8s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; animation-delay: var(--d, 0ms); }
+.pc-marquee { animation: pc-marquee 32s linear infinite; }
+.pc-line { stroke-dasharray: 400; stroke-dashoffset: 400; }
+.pc-line.is-on { animation: pc-draw 1.6s ease-out forwards; }
+.pc-pulse { animation: pc-pulse 2.4s ease-out infinite; }
+.pc-shine {
+  background-image: linear-gradient(110deg, transparent 35%, rgb(255 250 248 / 0.45) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: pc-shimmer 4s ease-in-out infinite;
+}
+
+/* Sin movimiento para quien lo prefiere: todo visible y estático. */
+@media (prefers-reduced-motion: reduce) {
+  .pc-rise, .pc-step { opacity: 1; animation: none; }
+  .pc-blob, .pc-float, .pc-float-slow, .pc-orbit, .pc-orbit-rev, .pc-marquee, .pc-pulse, .pc-shine { animation: none; }
+  .pc-line { stroke-dashoffset: 0; animation: none; }
+}

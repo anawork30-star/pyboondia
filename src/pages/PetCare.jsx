@@ -3,6 +3,8 @@ import Reveal from '../components/Reveal'
 import Logo from '../components/Logo'
 import { CONTACT } from '../config/brand'
 import { PET_CARE } from '../data/petCare'
+import { DrawLine, OrbitArt, PawTrail } from '../components/PetCareVisuals.jsx'
+import './petcare.css'
 
 // Subpágina de marca "AIDU PET CARE". Su identidad es independiente del sitio de la agencia:
 // paleta violeta propia (clases con los hex de la marca), tipografía editorial y composiciones asimétricas.
@@ -26,7 +28,9 @@ export default function PetCare() {
       <Header />
       <main id="contenido">
         <Hero />
+        <Marquee />
         <Concept />
+        <Process />
         <Services />
         <Cta />
       </main>
@@ -65,25 +69,25 @@ function Header() {
 function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-[#F0E9FF] pb-24 pt-32 sm:pt-40 lg:pb-32">
-      {/* Formas orgánicas y luz violeta */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-24 -z-10 h-[30rem] w-[30rem] rounded-[46%_54%_42%_58%/40%_46%_54%_60%] bg-gradient-to-br from-[#A98AEF]/50 to-[#D9C8FA]/0 blur-2xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-[26rem] w-[26rem] rounded-full bg-gradient-to-tl from-[#7952D8]/35 to-transparent blur-3xl" />
+      {/* Formas orgánicas que respiran y luz violeta */}
+      <div aria-hidden="true" className="pc-blob pointer-events-none absolute -left-32 top-24 -z-10 h-[30rem] w-[30rem] bg-gradient-to-br from-[#A98AEF]/50 to-[#D9C8FA]/0 blur-2xl" />
+      <div aria-hidden="true" className="pc-blob pointer-events-none absolute -right-24 bottom-0 -z-10 h-[26rem] w-[26rem] bg-gradient-to-tl from-[#7952D8]/35 to-transparent blur-3xl [animation-delay:-7s]" />
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full bg-[#FFFAF8] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8] shadow-sm ring-1 ring-[#5630A8]/10">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#7952D8]" aria-hidden="true" />
+          <p style={{ '--d': '0ms' }} className="pc-rise inline-flex items-center gap-2 rounded-full bg-[#FFFAF8] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8] shadow-sm ring-1 ring-[#5630A8]/10">
+            <span className="pc-pulse h-1.5 w-1.5 rounded-full bg-[#7952D8]" aria-hidden="true" />
             {PET_CARE.eyebrow}
           </p>
           <h1 className="mt-7 font-display text-[clamp(3.2rem,9vw,7.4rem)] font-medium leading-[0.9] tracking-[-0.035em] text-[#272235]">
-            Mucho más
-            <span className="block italic text-[#5630A8]">que cuidado.</span>
+            <span style={{ '--d': '150ms' }} className="pc-rise block">Mucho más</span>
+            <span style={{ '--d': '300ms' }} className="pc-rise block italic text-[#5630A8]">que cuidado.</span>
           </h1>
-          <p className="mt-8 max-w-md text-lg leading-relaxed text-[#272235]/75">
+          <p style={{ '--d': '480ms' }} className="pc-rise mt-8 max-w-md text-lg leading-relaxed text-[#272235]/75">
             Bienestar para quienes nos dan{' '}
             <span className="bg-gradient-to-r from-[#5630A8] to-[#7952D8] bg-clip-text font-semibold text-transparent">amor incondicional</span>.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div style={{ '--d': '640ms' }} className="pc-rise mt-10 flex flex-wrap items-center gap-4">
             <a href="#servicios" className={BUTTON}>
               Conocer servicios
               <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -92,33 +96,75 @@ function Hero() {
               Hablar con Sara
             </a>
           </div>
+          <PawTrail className="pc-rise mt-10 hidden h-20 w-56 opacity-80 sm:block" />
         </div>
 
-        {/* Composición asimétrica: fotografía protagonista (placeholder hasta tener las fotos) */}
-        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div
-            role="img"
-            aria-label="Fotografía de una mascota (pendiente de reemplazar por foto profesional)"
-            className="relative aspect-[4/5] overflow-hidden rounded-[3rem_3rem_9rem_3rem] bg-gradient-to-br from-[#A98AEF] via-[#7952D8] to-[#5630A8] shadow-[0_40px_90px_-30px_rgb(86_48_168/0.6)]"
-          >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(255_250_248/0.35),transparent_55%)]" />
-            <div className="absolute inset-0 grid place-items-center">
-              <PawPrint size={120} strokeWidth={1} className="text-[#FFFAF8]/80" aria-hidden="true" />
-            </div>
-            <p className="absolute bottom-6 left-6 right-6 text-xs font-medium uppercase tracking-[0.2em] text-[#FFFAF8]/70">
-              Foto de tu compañero · próximamente
-            </p>
-          </div>
+        {/* Composición animada. Cuando tengas fotos, reemplaza OrbitArt por una <img> dentro de este bloque. */}
+        <div className="pc-rise relative mx-auto w-full max-w-md lg:max-w-none" style={{ '--d': '250ms' }}>
+          <OrbitArt label="Composición de marca AIDU PET CARE (reemplazar por fotografía de mascota)" />
 
-          <div className="float absolute left-3 top-6 flex items-center gap-3 rounded-2xl bg-[#FFFAF8] px-4 py-3 shadow-[0_18px_40px_-18px_rgb(86_48_168/0.45)] ring-1 ring-[#5630A8]/10 sm:-left-10">
+          <div className="pc-float absolute -left-2 top-8 flex items-center gap-3 rounded-2xl bg-[#FFFAF8] px-4 py-3 shadow-[0_18px_40px_-18px_rgb(86_48_168/0.45)] ring-1 ring-[#5630A8]/10 sm:-left-10">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-[#D9C8FA] text-[#5630A8]">
               <HeartPulse size={18} aria-hidden="true" />
             </span>
             <span className="text-sm font-semibold">Seguimiento</span>
           </div>
-          <div className="float absolute right-3 bottom-16 flex items-center gap-3 rounded-2xl bg-[#5630A8] px-4 py-3 text-[#FFFAF8] shadow-[0_18px_40px_-18px_rgb(86_48_168/0.7)] [animation-delay:-3s] sm:-right-8">
+          <div className="pc-float-slow absolute -right-2 bottom-16 flex items-center gap-3 rounded-2xl bg-[#5630A8] px-4 py-3 text-[#FFFAF8] shadow-[0_18px_40px_-18px_rgb(86_48_168/0.7)] sm:-right-8">
             <span className="text-sm font-semibold">Calma y cercanía</span>
           </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const MARQUEE = ['Calma', 'Cercanía', 'Seguimiento', 'Amor incondicional', 'Bienestar', 'Confianza']
+
+function Marquee() {
+  const row = [...MARQUEE, ...MARQUEE]
+  return (
+    <div aria-hidden="true" className="relative overflow-hidden bg-[#5630A8] py-5 text-[#FFFAF8]">
+      <div className="pc-marquee flex w-max gap-10 whitespace-nowrap font-display text-2xl italic sm:text-3xl">
+        {row.map((word, i) => (
+          <span key={i} className="flex items-center gap-10">
+            {word}
+            <PawPrint size={18} className="text-[#D9C8FA]" />
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const STEPS = [
+  { n: '01', title: 'Conocemos a tu compañero', text: 'Una conversación para entender su historia, su energía y lo que tú necesitas.' },
+  { n: '02', title: 'Diseñamos su plan', text: 'Un acompañamiento a su medida, con rutinas claras y servicios que tienen sentido para él.' },
+  { n: '03', title: 'Hacemos seguimiento', text: 'Ajustamos el plan con el tiempo para que su bienestar siga creciendo.' },
+]
+
+function Process() {
+  return (
+    <section aria-labelledby="proceso" className="relative bg-[#FFFAF8] py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal className="max-w-2xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5630A8]">Cómo trabajamos</p>
+          <h2 id="proceso" className="mt-4 font-display text-4xl font-medium tracking-[-0.02em] sm:text-5xl">
+            Tres pasos, <span className="italic text-[#5630A8]">sin prisa</span>
+          </h2>
+        </Reveal>
+        <div className="relative mt-16">
+          <DrawLine className="absolute left-0 right-0 top-10 hidden h-10 w-full md:block" />
+          <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
+            {STEPS.map((step, i) => (
+              <Reveal as="li" key={step.n} delay={i * 180} className="list-none">
+                <span className="grid h-20 w-20 place-items-center rounded-[2rem_2rem_2rem_0.6rem] bg-[#7952D8] font-display text-2xl font-semibold text-[#FFFAF8] shadow-[0_20px_40px_-18px_rgb(86_48_168/0.7)] transition-transform duration-500 hover:-rotate-6 hover:scale-105">
+                  {step.n}
+                </span>
+                <h3 className="mt-6 font-display text-2xl font-medium">{step.title}</h3>
+                <p className="mt-3 leading-relaxed text-[#272235]/70">{step.text}</p>
+              </Reveal>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
