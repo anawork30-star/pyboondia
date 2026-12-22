@@ -60,7 +60,7 @@ export default function PanelBoarding({ care, requests, reload, setToast }) {
         <p className="mt-3 text-xs text-[#272235]/55">Toca un día para bloquearlo o desbloquearlo.</p>
       </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {[['Hospedadas ahora', inHouse, 'Nadie está hospedado en este momento.'], ['Próximas reservas', upcoming, 'No hay reservas próximas.']].map(([title, list, empty]) => (
           <section key={title}>
             <h2 className="mb-3 font-display text-xl font-medium">{title}</h2>
@@ -110,7 +110,7 @@ function StayForm({ initial, pets, onClose, run }) {
   }
   return (
     <form onSubmit={save} className={`${CARD} mb-6`}>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <label className="min-w-0 text-xs font-semibold text-[#272235]/60">Mascota
           <select className={`${FIELD} mt-1`} value={stay.pet_id} onChange={set('pet_id')}>
             {pets.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.owner_name})</option>)}

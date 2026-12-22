@@ -39,7 +39,7 @@ export default function PanelCalendar({ slots, onDelete, busyId }) {
   const title = cap(month.toLocaleDateString('es-CO', { month: 'long', year: 'numeric' }))
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
       <section className="rounded-[2rem] bg-white p-5 shadow-[0_14px_40px_-26px_rgb(86_48_168/0.5)] ring-1 ring-[#272235]/5 sm:p-7">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="font-display text-2xl font-medium">{title}</h2>

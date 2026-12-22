@@ -76,7 +76,7 @@ export default function PanelPets({ care, requests, reload, setToast }) {
       )}
 
       {care.pets.length === 0 ? <Empty text="Aún no hay fichas. Crea la primera con «Nueva ficha»." /> : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {care.pets.map((p) => (
             <button key={p.id} type="button" onClick={() => setOpenId(p.id)} aria-pressed={openId === p.id} className={`${CARD} flex items-center gap-4 text-left transition-transform hover:-translate-y-1 ${openId === p.id ? '!ring-2 !ring-[#5630A8]' : ''}`}>
               <Photo pet={p} className="h-20 w-20 shrink-0 rounded-2xl" />
@@ -104,7 +104,7 @@ function PetSheet({ pet, care, requests, onEdit, onDelete, onClose }) {
         <Photo pet={pet} className="h-40 w-40 rounded-[1.5rem]" />
         <div className="min-w-0 flex-1">
           <h2 className="font-display text-3xl font-medium">{pet.name}</h2>
-          <dl className="mt-3 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+          <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
             {[['Especie', pet.species], ['Raza', pet.breed], ['Edad', ageLabel(pet.birth_date)], ['Propietario', pet.owner_name], ['Correo', pet.owner_email], ['Teléfono', pet.owner_phone]].map(([k, v]) => (
               <div key={k} className="min-w-0"><dt className="inline text-[#272235]/55">{k}: </dt><dd className="inline break-words font-medium">{v || '—'}</dd></div>
             ))}
@@ -117,7 +117,7 @@ function PetSheet({ pet, care, requests, onEdit, onDelete, onClose }) {
         </div>
       </div>
       {pet.notes && <p className="mt-5 whitespace-pre-line rounded-2xl bg-[#F0E9FF] p-4 text-sm"><strong className="text-[#5630A8]">Observaciones: </strong>{pet.notes}</p>}
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
         <div>
           <h3 className="font-display text-lg font-medium">Historial de citas y servicios</h3>
           <ul className="mt-3 space-y-2">
@@ -168,7 +168,7 @@ function PetForm({ initial, onClose, reload, setToast }) {
   return (
     <form onSubmit={save} className={`${CARD} mb-6`}>
       <p className="font-display text-xl font-medium">{pet.id ? `Editar a ${initial.name}` : 'Nueva ficha'}</p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {input('name', 'Nombre', { required: true, maxLength: 60 })}
         <label className="block text-xs font-semibold text-[#272235]/60">Especie
           <select className={`${FIELD} mt-1`} value={pet.species ?? 'Perro'} onChange={set('species')}>

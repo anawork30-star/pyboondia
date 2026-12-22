@@ -231,7 +231,7 @@ function Shell({ route, email, onLogout, leaving, badges = {}, children }) {
             ))}
           </nav>
         </header>
-        <main className="min-w-0 px-5 py-8 lg:px-8 lg:py-10">{children}</main>
+        <main className="min-w-0 break-words px-5 py-8 lg:px-8 lg:py-10">{children}</main>
       </div>
     </div>
   )
@@ -278,7 +278,7 @@ function Dashboard({ data, newMessages, pendingCitas, citas }) {
         <Stat label="Ocupación de hoy" value={busyToday} icon={Users} hint={`${citas.length} solicitudes en total`} />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
         <section className={CARD}>
           <div className="flex items-center justify-between">
             <h2 className="font-display text-xl font-medium">Actividad de la semana</h2>
@@ -337,7 +337,7 @@ function MensajesInbox({ messages, act, busyId }) {
   return (
     <div>
       <PageTitle kicker="Mensajes de clientes" title="Bandeja de entrada" />
-      <div className="grid gap-5 lg:grid-cols-[22rem_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[22rem_1fr]">
         <section className={`${CARD} p-3`}>
           <div className="flex flex-wrap gap-1 p-1">
             {Object.entries(MSG_STATE).map(([k, v]) => (
@@ -374,7 +374,7 @@ function MensajesInbox({ messages, act, busyId }) {
                 </div>
                 <span className="rounded-2xl bg-[#F0E9FF] px-4 py-2 text-sm font-semibold text-[#5630A8]">{selected.service || 'Sin servicio'}</span>
               </div>
-              <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
+              <dl className="mt-5 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                 <div className="rounded-2xl bg-[#FFFAF8] p-4"><dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[#272235]/50">Correo</dt><dd className="mt-1 break-all font-medium">{email || '—'}</dd></div>
                 <div className="rounded-2xl bg-[#FFFAF8] p-4"><dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[#272235]/50">Teléfono</dt><dd className="mt-1 font-medium">{phone || '—'}</dd></div>
               </dl>
@@ -460,10 +460,10 @@ function AgendaView({ data, act, busyId, setToast, refresh, pendingCitas, citas 
 
       {blocking && <BlockForm className="mb-6" onCreated={() => { setBlocking(false); refresh() }} setToast={setToast} />}
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_22rem]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_22rem]">
         <section className={CARD}>
           {view !== 'mes' && (
-            <div className="mb-5 flex items-center justify-between">
+            <div className="mb-5 flex items-center justify-between gap-3 text-center">
               <button type="button" aria-label="Anterior" onClick={() => setDay(addDaysLocal(day, view === 'dia' ? -1 : -7))} className="grid h-10 w-10 place-items-center rounded-full bg-[#F0E9FF] text-[#5630A8]"><ChevronLeft size={18} aria-hidden="true" /></button>
               <p className="font-display text-xl font-medium capitalize">{view === 'dia' ? day.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }) : `${formatDay(week[0])} – ${formatDay(week[6])}`}</p>
               <button type="button" aria-label="Siguiente" onClick={() => setDay(addDaysLocal(day, view === 'dia' ? 1 : 7))} className="grid h-10 w-10 place-items-center rounded-full bg-[#F0E9FF] text-[#5630A8]"><ChevronRight size={18} aria-hidden="true" /></button>
@@ -475,11 +475,11 @@ function AgendaView({ data, act, busyId, setToast, refresh, pendingCitas, citas 
               {daySlots.length === 0 && dayCitas.length === 0 && <Empty text="Nada agendado para este día." />}
               {dayCitas.map((c) => <CitaCard key={c.id} c={c} act={act} busyId={busyId} />)}
               {daySlots.map((s) => (
-                <div key={s.id} className="flex items-center gap-4 rounded-2xl bg-[#FFFAF8] p-4" style={{ boxShadow: `inset 5px 0 0 ${colorForService(s.service)}` }}>
+                <div key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-[#FFFAF8] p-4" style={{ boxShadow: `inset 5px 0 0 ${colorForService(s.service)}` }}>
                   <div className="w-20 shrink-0 text-sm font-bold text-[#5630A8]">{formatTime(new Date(s.starts_at))}</div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">{s.note || 'Bloqueo'}</p>
-                    <p className="truncate text-xs text-[#272235]/60">{s.service || 'Horario bloqueado'}{s.address ? ` · ${s.address}` : ''}</p>
+                  <div className="min-w-0 flex-1 basis-40 break-words">
+                    <p className="font-semibold">{s.note || 'Bloqueo'}</p>
+                    <p className="text-xs text-[#272235]/60">{s.service || 'Horario bloqueado'}{s.address ? ` · ${s.address}` : ''}</p>
                   </div>
                   <button type="button" disabled={busyId === s.id} onClick={() => act(s.id, () => deleteBlock(s.id), 'Horario liberado.')} className="rounded-full bg-[#272235]/5 px-3 py-1.5 text-xs font-semibold hover:bg-[#FFE1D9]">Liberar</button>
                 </div>
@@ -555,7 +555,7 @@ function CitaCard({ c, act, busyId, compact = false }) {
       </div>
       <div className="mt-2 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate font-semibold">{c.name}{c.pet ? ` · ${c.pet}` : ''}</p>
+          <p className="break-words font-semibold">{c.name}{c.pet ? ` · ${c.pet}` : ''}</p>
           <p className="text-xs text-[#272235]/60">{c.starts_at ? `${formatDay(new Date(c.starts_at))} · ${formatTime(new Date(c.starts_at))}` : ''}</p>
           {c.service && <p className="mt-1 text-xs font-semibold" style={{ color: colorForService(c.service) }}>{c.service}</p>}
           {c.address && <p className="mt-1 text-xs text-[#272235]/65">{c.address}{c.barrio ? ` · ${c.barrio}` : ''}</p>}
@@ -603,7 +603,7 @@ function BlockForm({ className = '', onCreated, setToast }) {
 
   return (
     <form onSubmit={save} className={`${CARD} ${className}`}>
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
         <input type="date" className={FIELD} value={date} min={toInput(today)} onChange={(e) => setDate(e.target.value)} required aria-label="Fecha" />
         <input type="time" step="1800" className={FIELD} value={from} onChange={(e) => setFrom(e.target.value)} required aria-label="Desde" />
         <input type="time" step="1800" className={FIELD} value={to} onChange={(e) => setTo(e.target.value)} required aria-label="Hasta" />
@@ -664,7 +664,7 @@ function Servicios({ citas }) {
   return (
     <div>
       <PageTitle kicker="Catálogo" title="Servicios" />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {PET_CARE.services.map((s) => {
           const n = citas.filter((c) => c.service === s.title).length
           return (
@@ -704,7 +704,7 @@ function Configuracion() {
   return (
     <div>
       <PageTitle kicker="Ajustes" title="Configuración" />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className={CARD}>
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#5630A8]">WhatsApp de respuesta</p>
           <p className="mt-2 font-display text-2xl font-medium">{PETCARE_WHATSAPP ? `+${PETCARE_WHATSAPP}` : 'Sin configurar'}</p>
