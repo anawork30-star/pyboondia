@@ -169,8 +169,8 @@ export async function deleteBlock(id) {
 
 // ---------------------------------------------------------------- WhatsApp de Sara
 
-/** Número de WhatsApp de Sara (solo dígitos, con indicativo). Se configura con VITE_PETCARE_WHATSAPP. */
-export const PETCARE_WHATSAPP = String(import.meta.env.VITE_PETCARE_WHATSAPP ?? '').replace(/\D/g, '')
+/** Número de WhatsApp de Sara (público: se ofrece en la página). VITE_PETCARE_WHATSAPP permite cambiarlo. */
+export const PETCARE_WHATSAPP = String(import.meta.env.VITE_PETCARE_WHATSAPP || '573216309844').replace(/\D/g, '')
 
 /** Enlace de WhatsApp con el mensaje ya armado: servicio, pregunta y origen (la página web). */
 export function buildWhatsAppUrl({ name, phone, service, message }) {
