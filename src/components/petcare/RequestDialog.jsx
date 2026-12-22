@@ -125,7 +125,7 @@ export default function RequestDialog({ mode, onClose }) {
           </button>
         </div>
       ) : (
-        <form onSubmit={submit} noValidate className="p-6 sm:p-9">
+        <form onSubmit={submit} noValidate className="min-w-0 p-6 sm:p-9">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5630A8]">SALVUS</p>
@@ -139,7 +139,7 @@ export default function RequestDialog({ mode, onClose }) {
           </div>
 
           {isCita && (
-            <fieldset className="mt-7">
+            <fieldset className="mt-7 min-w-0">
               <legend className="mb-3 flex items-center gap-2 text-sm font-semibold">
                 <CalendarDays size={16} className="text-[#5630A8]" aria-hidden="true" /> Elige un horario
               </legend>
@@ -170,7 +170,7 @@ export default function RequestDialog({ mode, onClose }) {
               )}
               {loadError && <p className="mt-3 text-sm text-[#a52a12]">{loadError}</p>}
               {busy !== null && (
-                <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5" aria-label="Horarios">
+                <ul className="mt-4 grid w-full grid-cols-3 gap-2 sm:grid-cols-5" aria-label="Horarios">
                   {HOURS.map((h) => {
                     const free = isHourFree(day, h, busy, now)
                     const selected = free && hour === h

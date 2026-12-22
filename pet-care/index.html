@@ -2,6 +2,26 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // SALVUS: si el sitio cambió, borra la caché del navegador y recarga una sola vez.
+      (function () {
+        var BUILD = "__BUILD_ID__";
+        fetch("/build.json", { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (!j || j.id === BUILD) return;
+            var key = "salvus-reload-" + j.id;
+            try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+            var jobs = [];
+            if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+            if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+            Promise.all(jobs).then(function () {
+              location.replace(location.pathname + "?v=" + j.id + location.hash);
+            });
+          })
+          .catch(function () {});
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SALVUS · Mucho más que cuidado</title>
     <meta name="description" content="SALVUS: bienestar para quienes nos dan amor incondicional. Enfermería veterinaria en casa." />

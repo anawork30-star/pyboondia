@@ -16,6 +16,21 @@ const PAGES = {
 }
 const SITEMAP_PATHS = ['/', '/privacidad/', '/terminos/', '/pet-care/']
 
+/**
+ * Sello de versión para SALVUS: cada build tiene un id. Las páginas de SALVUS lo comparan con
+ * /build.json (que el navegador no guarda en caché) y, si cambió, borran la caché y recargan.
+ */
+function buildStamp() {
+  const id = Date.now().toString(36)
+  return {
+    name: 'build-stamp',
+    transformIndexHtml: (html) => html.replaceAll('__BUILD_ID__', id),
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'build.json', source: JSON.stringify({ id }) })
+    },
+  }
+}
+
 /** Inyecta la URL del sitio en el HTML y genera sitemap.xml y robots.txt en el build. */
 function siteMeta(siteUrl) {
   const today = new Date().toISOString().slice(0, 10)
@@ -44,7 +59,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   const siteUrl = (env.VITE_SITE_URL || 'https://www.aiduoficial.com').replace(/\/+$/, '')
   return {
-    plugins: [react(), siteMeta(siteUrl)],
+    plugins: [react(), siteMeta(siteUrl), buildStamp()],
     build: {
       rollupOptions: {
         input: Object.fromEntries(Object.entries(PAGES).map(([k, f]) => [k, resolve(import.meta.dirname, f)])),
