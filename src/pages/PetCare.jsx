@@ -5,6 +5,7 @@ import { PET_CARE, INSTAGRAM } from '../data/petCare'
 import { DrawLine } from '../components/PetCareVisuals.jsx'
 import RequestDialog from '../components/petcare/RequestDialog.jsx'
 import Logo from '../components/petcare/Logo.jsx'
+import StoryGallery from '../components/petcare/StoryGallery.jsx'
 import './petcare.css'
 
 // Subpágina de marca "SALVUS". Su identidad es independiente del sitio de la agencia:
@@ -33,7 +34,7 @@ export default function PetCare() {
         <Marquee />
         <Concept />
         <Process />
-        <PhotoBand />
+        <StoryGallery />
         <Services onBook={(service) => open('cita', service)} />
         <InstagramWork />
         <Cta onMessage={() => open('mensaje')} />
@@ -206,27 +207,6 @@ function Concept() {
             ))}
           </ul>
         </Reveal>
-      </div>
-    </section>
-  )
-}
-
-function PhotoBand() {
-  const items = [
-    { src: '/images/salvus/gato-manta.webp', alt: 'Gato atigrado descansando en una manta morada', title: 'Descanso en casa' },
-    { src: '/images/salvus/veterinaria-domicilio.webp', alt: 'Veterinaria revisando a un perro en casa con su maletín', title: 'Enfermería a domicilio' },
-  ]
-  return (
-    <section aria-label="Así se ve nuestro cuidado" className="bg-[#FFFFFF] px-5 pb-4 sm:px-8">
-      <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
-        {items.map((it, i) => (
-          <figure key={it.src} className="pc-rise group relative overflow-hidden rounded-[2rem] ring-1 ring-[#0D6C75]/10" style={{ '--d': `${i * 120}ms` }}>
-            <img src={it.src} alt={it.alt} width="1080" height="1350" loading="lazy" className="block h-auto w-full transition-transform duration-700 group-hover:scale-105" />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#042E3A]/80 to-transparent p-6 text-[#FFFFFF]">
-              <span className="font-display text-2xl font-medium">{it.title}</span>
-            </figcaption>
-          </figure>
-        ))}
       </div>
     </section>
   )
