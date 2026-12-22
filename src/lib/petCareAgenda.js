@@ -9,7 +9,7 @@ export const SERVICE_COLORS = {
   'Chequeos de bienestar': '#0D6C75',
   'Rutinas y acompañamiento': '#E0A030',
   'Cuidado en casa': '#6E8B1F',
-  'Bienestar y estética': '#E4568A',
+  'Bienestar y estética': '#17A2C4',
   'Guardería en casa': '#2F7FD6',
   'No estoy seguro': '#6B7280',
 }

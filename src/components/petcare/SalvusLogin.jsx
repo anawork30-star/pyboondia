@@ -37,8 +37,8 @@ export default function SalvusLogin({ notice, onSignedIn }) {
         <label className="mt-3 block text-sm font-semibold">Contraseña
           <input type="password" className={`${FIELD} mt-1`} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         </label>
-        {error && <p role="alert" className="mt-3 rounded-2xl bg-[#FFE1D9] px-4 py-2 text-sm text-[#a52a12]">{error}</p>}
-        <button type="submit" disabled={sending} className={`${BTN} mt-5 w-full bg-[#F97070] py-3 font-bold text-[#042E3A]`}>
+        {error && <p role="alert" className="mt-3 rounded-2xl bg-[#E8F9FA] px-4 py-2 text-sm text-[#a52a12]">{error}</p>}
+        <button type="submit" disabled={sending} className={`${BTN} mt-5 w-full bg-[#042E3A] py-3 font-bold text-[#FFFFFF]`}>
           {sending && <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />} Ingresar
         </button>
         <a href="/salvus/" className="mt-4 block text-center text-sm font-semibold text-[#0D6C75] hover:underline">Volver a SALVUS</a>

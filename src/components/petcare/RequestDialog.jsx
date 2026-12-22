@@ -306,7 +306,7 @@ export default function RequestDialog({ mode, initialService = '', onClose }) {
           </label>
 
           {error && (
-            <p role="alert" className="mt-4 rounded-2xl bg-[#FFE1D9] px-4 py-3 text-sm font-medium text-[#a52a12]">
+            <p role="alert" className="mt-4 rounded-2xl bg-[#E8F9FA] px-4 py-3 text-sm font-medium text-[#a52a12]">
               {error}
             </p>
           )}

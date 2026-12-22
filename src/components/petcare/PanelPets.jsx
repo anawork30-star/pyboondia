@@ -112,7 +112,7 @@ function PetSheet({ pet, care, requests, onEdit, onDelete, onClose }) {
         </div>
         <div className="flex gap-2">
           <button type="button" onClick={onEdit} className={`${BTN} bg-[#E8F9FA] text-[#0D6C75]`}><Pencil size={15} aria-hidden="true" /> Editar</button>
-          <button type="button" onClick={onDelete} aria-label="Eliminar ficha" className={`${BTN} bg-[#FFE1D9] text-[#a52a12]`}><Trash2 size={15} aria-hidden="true" /></button>
+          <button type="button" onClick={onDelete} aria-label="Eliminar ficha" className={`${BTN} bg-[#E8F9FA] text-[#042E3A]`}><Trash2 size={15} aria-hidden="true" /></button>
           <button type="button" onClick={onClose} aria-label="Cerrar ficha" className={`${BTN} bg-[#042E3A]/8`}><X size={15} aria-hidden="true" /></button>
         </div>
       </div>

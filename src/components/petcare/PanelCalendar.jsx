@@ -126,7 +126,7 @@ export default function PanelCalendar({ slots, onDelete, busyId }) {
                   <p className="mt-2 text-xs text-[#042E3A]/45">Bloqueo sin dirección</p>
                 )}
                 {onDelete && (
-                  <button type="button" disabled={busyId === s.id} onClick={() => onDelete(s.id)} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#042E3A]/5 px-3 py-1.5 text-xs font-semibold text-[#042E3A]/70 transition-colors hover:bg-[#FFE1D9] hover:text-[#a52a12] disabled:opacity-50">
+                  <button type="button" disabled={busyId === s.id} onClick={() => onDelete(s.id)} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#042E3A]/5 px-3 py-1.5 text-xs font-semibold text-[#042E3A]/70 transition-colors hover:bg-[#BDEDEF] hover:text-[#042E3A] disabled:opacity-50">
                     <Trash2 size={13} aria-hidden="true" /> Liberar horario
                   </button>
                 )}

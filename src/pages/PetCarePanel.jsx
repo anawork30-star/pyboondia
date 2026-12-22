@@ -404,7 +404,7 @@ function MensajesInbox({ messages, act, busyId }) {
                     <Archive size={16} aria-hidden="true" /> Archivar
                   </button>
                 )}
-                <button type="button" disabled={busyId === selected.id} onClick={() => window.confirm('¿Eliminar este mensaje? No se puede deshacer.') && act(selected.id, () => deleteRequest(selected.id), 'Mensaje eliminado.')} className={`${BTN} bg-[#FFE1D9] text-[#a52a12]`}>
+                <button type="button" disabled={busyId === selected.id} onClick={() => window.confirm('¿Eliminar este mensaje? No se puede deshacer.') && act(selected.id, () => deleteRequest(selected.id), 'Mensaje eliminado.')} className={`${BTN} bg-[#E8F9FA] text-[#042E3A]`}>
                   <Trash2 size={16} aria-hidden="true" /> Eliminar
                 </button>
               </div>
@@ -482,7 +482,7 @@ function AgendaView({ data, act, busyId, setToast, refresh, pendingCitas, citas 
                     <p className="font-semibold">{s.note || 'Bloqueo'}</p>
                     <p className="text-xs text-[#042E3A]/60">{s.service || 'Horario bloqueado'}{s.address ? ` · ${s.address}` : ''}</p>
                   </div>
-                  <button type="button" disabled={busyId === s.id} onClick={() => act(s.id, () => deleteBlock(s.id), 'Horario liberado.')} className="rounded-full bg-[#042E3A]/5 px-3 py-1.5 text-xs font-semibold hover:bg-[#FFE1D9]">Liberar</button>
+                  <button type="button" disabled={busyId === s.id} onClick={() => act(s.id, () => deleteBlock(s.id), 'Horario liberado.')} className="rounded-full bg-[#042E3A]/5 px-3 py-1.5 text-xs font-semibold hover:bg-[#BDEDEF]">Liberar</button>
                 </div>
               ))}
             </div>

@@ -14,12 +14,12 @@ const ICONS = { HeartPulse, CalendarHeart, House, Sparkles }
 
 const TONES = {
   white: { card: 'bg-[#FFFFFF] text-[#042E3A]', icon: 'bg-[#17808A] text-white', text: 'text-[#042E3A]/70', ring: 'ring-[#042E3A]/5' },
-  lila: { card: 'bg-[#FBD5DD] text-[#042E3A]', icon: 'bg-[#0D6C75] text-white', text: 'text-[#042E3A]/75', ring: 'ring-[#0D6C75]/10' },
+  lila: { card: 'bg-[#D4FDFF] text-[#042E3A]', icon: 'bg-[#0D6C75] text-white', text: 'text-[#042E3A]/75', ring: 'ring-[#0D6C75]/10' },
   violet: { card: 'bg-[#0D6C75] text-[#FFFFFF]', icon: 'bg-[#FFFFFF] text-[#0D6C75]', text: 'text-[#FFFFFF]/80', ring: 'ring-white/10' },
 }
 
 const BUTTON =
-  'group inline-flex items-center justify-center gap-2 rounded-full bg-[#F97070] px-7 py-4 text-sm font-bold text-[#042E3A] shadow-[0_14px_34px_-14px_rgb(4_46_58/0.6)] transition-[transform,background-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#FF8A8A] focus-visible:outline-[#042E3A]'
+  'group inline-flex items-center justify-center gap-2 rounded-full bg-[#042E3A] px-7 py-4 text-sm font-bold text-[#FFFFFF] shadow-[0_14px_34px_-14px_rgb(4_46_58/0.6)] transition-[transform,background-color,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#0D6C75] focus-visible:outline-[#042E3A]'
 
 
 export default function PetCare() {
@@ -49,17 +49,17 @@ function Header() {
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-8">
       <nav
         aria-label="Principal"
-        className="mx-auto flex max-w-6xl items-center justify-between rounded-full bg-[#FFFFFF]/80 px-4 py-2.5 shadow-[0_12px_40px_-18px_rgb(4_46_58/0.4)] ring-1 ring-[#0D6C75]/10 backdrop-blur-xl sm:px-6"
+        className="mx-auto flex max-w-6xl items-center justify-between rounded-full bg-[#0D6C75]/95 px-4 py-2.5 shadow-[0_12px_40px_-18px_rgb(4_46_58/0.6)] ring-1 ring-white/15 backdrop-blur-xl sm:px-6"
       >
-        <a href="/salvus/" className="flex items-center gap-2.5 font-display text-base font-semibold text-[#0D6C75]" aria-label={PET_CARE.name}>
-          <Logo variant="isotipo" className="h-9 w-auto" />
+        <a href="/salvus/" className="flex items-center gap-2.5 font-display text-base font-semibold text-[#FFFFFF]" aria-label={PET_CARE.name}>
+          <Logo variant="isotipo" className="h-9 w-auto brightness-0 invert" />
           <span className="tracking-tight">SALVUS</span>
         </a>
         <div className="flex items-center gap-2 sm:gap-4">
-          <a href="#servicios" className="hidden text-sm font-medium text-[#042E3A]/70 transition-colors hover:text-[#0D6C75] sm:inline">
+          <a href="#servicios" className="hidden text-sm font-medium text-[#FFFFFF]/85 transition-colors hover:text-[#FFFFFF] sm:inline">
             Servicios
           </a>
-          <a href="/salvus/panel/" className="rounded-full bg-[#0D6C75] px-4 py-2 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#17808A]">
+          <a href="/salvus/panel/" className="rounded-full bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#0D6C75] transition-colors hover:bg-[#BDEDEF]">
             Ingresar
           </a>
         </div>
@@ -114,7 +114,7 @@ function Hero({ onMessage, onBook }) {
           </a>
         </div>
 
-        <div style={{ '--d': '540ms' }} className="pc-rise order-1 rounded-[1.75rem] bg-[#FBD5DD] p-6 text-[#042E3A] shadow-[0_30px_60px_-20px_rgb(4_46_58/0.6)] sm:order-2 lg:col-start-3">
+        <div style={{ '--d': '540ms' }} className="pc-rise order-1 rounded-[1.75rem] bg-[#D4FDFF] p-6 text-[#042E3A] shadow-[0_30px_60px_-20px_rgb(4_46_58/0.6)] sm:order-2 lg:col-start-3">
           <p aria-hidden="true" className="hidden font-display text-3xl font-semibold italic leading-[1.05] tracking-[-0.02em] text-[#042E3A] lg:block">Nosotros cuidamos la suya.</p>
           <div className="flex flex-wrap gap-3 lg:mt-5">
             <button type="button" onClick={onBook} className={BUTTON}>
@@ -136,12 +136,12 @@ const MARQUEE = ['Calma', 'Cercanía', 'Seguimiento', 'Amor incondicional', 'Bie
 function Marquee() {
   const row = [...MARQUEE, ...MARQUEE]
   return (
-    <div aria-hidden="true" className="relative overflow-hidden bg-[#FBD5DD] py-5 text-[#042E3A]">
+    <div aria-hidden="true" className="relative overflow-hidden bg-[#042E3A] py-5 text-[#FFFFFF]">
       <div className="pc-marquee flex w-max gap-10 whitespace-nowrap font-display text-2xl italic sm:text-3xl">
         {row.map((word, i) => (
           <span key={i} className="flex items-center gap-10">
             {word}
-            <PawPrint size={18} className="text-[#042E3A]/60" />
+            <PawPrint size={18} className="text-[#7BD6D9]" />
           </span>
         ))}
       </div>

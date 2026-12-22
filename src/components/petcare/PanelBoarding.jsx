@@ -50,7 +50,7 @@ export default function PanelBoarding({ care, requests, reload, setToast }) {
             const blocked = care.blocked.some((b) => b.day === day)
             const full = used >= care.capacity
             return (
-              <button key={day} type="button" title={blocked ? 'Desbloquear fecha' : 'Bloquear fecha'} onClick={() => run(() => (blocked ? unblockDate(day) : blockDate(day)), blocked ? 'Fecha desbloqueada.' : 'Fecha bloqueada.')} className={`rounded-2xl p-2.5 text-center transition-transform hover:-translate-y-0.5 ${blocked ? 'bg-[#042E3A] text-white' : full ? 'bg-[#E4568A] text-white' : used ? 'bg-[#BDEDEF]' : 'bg-[#E8F9FA]'}`}>
+              <button key={day} type="button" title={blocked ? 'Desbloquear fecha' : 'Bloquear fecha'} onClick={() => run(() => (blocked ? unblockDate(day) : blockDate(day)), blocked ? 'Fecha desbloqueada.' : 'Fecha bloqueada.')} className={`rounded-2xl p-2.5 text-center transition-transform hover:-translate-y-0.5 ${blocked ? 'bg-[#042E3A] text-white' : full ? 'bg-[#0D6C75] text-white' : used ? 'bg-[#BDEDEF]' : 'bg-[#E8F9FA]'}`}>
                 <span className="block text-[11px] font-semibold uppercase opacity-70">{formatDay(d).split(',')[0]} {d.getDate()}</span>
                 <span className="mt-1 block font-display text-xl font-medium">{blocked ? <Ban size={20} className="mx-auto" aria-label="Bloqueada" /> : `${used}/${care.capacity}`}</span>
               </button>
